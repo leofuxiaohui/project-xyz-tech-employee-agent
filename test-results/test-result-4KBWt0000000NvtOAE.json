@@ -1,0 +1,1128 @@
+{
+  "endTime": "2026-03-13T14:17:14Z",
+  "startTime": "2026-03-13T14:13:57Z",
+  "status": "COMPLETED",
+  "subjectName": "XYZ_Tech_Employee_Agent_Test_20260313_0600",
+  "testCases": [
+    {
+      "endTime": "2026-03-13T14:14:29Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;find_record&#39;, &#39;get_details&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"get_details\"}}]]",
+        "outcome": "Ken Bell&#39;s phone number is 555-1234.\n\nWould you like his email address or any other contact details?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "What is Ken Bell's phone number?"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 1,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:14:30Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['find_record', 'get_details']",
+          "endTime": "2026-03-13T14:14:30Z",
+          "errorCode": 0,
+          "expectedValue": "['find_record','get_details']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Ken Bell's phone number is 555-1234.\n\nWould you like his email address or any other contact details?",
+          "endTime": "2026-03-13T14:14:30Z",
+          "errorCode": 0,
+          "expectedValue": "The agent identifies Ken Bell's lead record and returns his phone number.",
+          "metricExplainability": "The bot response correctly provides Ken Bell's phone number as requested and follows up with a relevant question about additional contact details, which aligns with the expected outcome of retrieving contact information. The response is precise, complete, and contains no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:14:27Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;run_query&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"run_query\"}}]]",
+        "outcome": "There are no open leads created in the last 30 days. Let me know if you want to search for leads from a different timeframe or with other criteria.",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "Find all open leads created in the last 30 days"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 2,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:14:28Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['run_query']",
+          "endTime": "2026-03-13T14:14:28Z",
+          "errorCode": 0,
+          "expectedValue": "['run_query']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "There are no open leads created in the last 30 days. Let me know if you want to search for leads from a different timeframe or with other criteria.",
+          "endTime": "2026-03-13T14:14:28Z",
+          "errorCode": 0,
+          "expectedValue": "The agent executes a SOQL query to find open leads created in the last 30 days and returns the results or reports that none were found.",
+          "metricExplainability": "The bot response correctly states that no open leads were found in the last 30 days, which aligns with the expected outcome of reporting no results. It also offers to adjust the search criteria, which is appropriate. The response is precise, clear, and contains all relevant information without irrelevant details.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:14:28Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;run_aggregate_query&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"run_aggregate_query\"}}]]",
+        "outcome": "There are 232 open opportunities in the CRM. Would you like a breakdown by stage or owner?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "How many open opportunities are there?"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 3,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:14:29Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['run_aggregate_query']",
+          "endTime": "2026-03-13T14:14:29Z",
+          "errorCode": 0,
+          "expectedValue": "['run_aggregate_query']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "There are 232 open opportunities in the CRM. Would you like a breakdown by stage or owner?",
+          "endTime": "2026-03-13T14:14:29Z",
+          "errorCode": 0,
+          "expectedValue": "The agent executes a SOQL aggregate query to count open opportunities and returns the total count.",
+          "metricExplainability": "The bot response provides the total count of open opportunities and offers additional breakdown options, which aligns with the expected outcome of executing a SOQL aggregate query. The response is precise, clear, and includes relevant information without unnecessary details.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:14:37Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;find_record&#39;, &#39;extract_for_update&#39;, &#39;do_update&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"extract_for_update\"}},{\"function\":{\"name\":\"do_update\"}}]]",
+        "outcome": "Ken Bell&#39;s phone number has been updated to 555-1234 in the CRM. Is there anything else you need help with?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "Update Ken Bell's phone number to 555-1234"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 4,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:14:39Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['find_record', 'extract_for_update', 'do_update']",
+          "endTime": "2026-03-13T14:14:39Z",
+          "errorCode": 0,
+          "expectedValue": "['find_record','extract_for_update','do_update']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Ken Bell's phone number has been updated to 555-1234 in the CRM. Is there anything else you need help with?",
+          "endTime": "2026-03-13T14:14:39Z",
+          "errorCode": 0,
+          "expectedValue": "The agent identifies Ken Bell's record, extracts the current field values, updates the phone number to 555-1234, and confirms the update was successful.",
+          "metricExplainability": "The bot response confirms the phone number update for Ken Bell and offers further assistance, aligning with the expected outcome of updating the record and confirming success.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:14:29Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;find_record&#39;, &#39;get_timeline&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"get_timeline\"}}]]",
+        "outcome": "There are no activities currently listed on Ken Bell&#39;s record. Is there anything else you would like to review or update for this lead?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "What activities are on Ken Bell's record?"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 5,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:14:31Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['find_record', 'get_timeline']",
+          "endTime": "2026-03-13T14:14:31Z",
+          "errorCode": 0,
+          "expectedValue": "['find_record','get_timeline']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "There are no activities currently listed on Ken Bell's record. Is there anything else you would like to review or update for this lead?",
+          "endTime": "2026-03-13T14:14:31Z",
+          "errorCode": 0,
+          "expectedValue": "The agent identifies Ken Bell's record and retrieves the timeline of tasks and events, or reports that no activities are found.",
+          "metricExplainability": "The bot's response correctly states that there are no activities on Ken Bell's record, which aligns with the expected outcome of reporting no activities if none are found. The response is clear, precise, and contains no irrelevant information. It also offers further assistance, which is appropriate. No additional information was required from the user, and the bot did not incorrectly request data that should have been retrieved from the CRM.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:14:02Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:16:11Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;draft_email&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"draft_email\"}}]]",
+        "outcome": "Here is a draft email to Ken Bell about a product demo:\n\nSubject: Product Demo Invitation\n\nHi Ken,\n\nI hope you are doing well. I wanted to reach out and invite you to a demo of our latest product. The session will showcase key features and benefits, and provide an opportunity for you to ask questions and see how it can support your needs.\n\nPlease let me know your availability so we can schedule a convenient time.\n\nLooking forward to your response.\n\nBest regards,\n[Your Name]\n\nWould you like to customize this email further or send it as is?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "Draft an email to Ken Bell about a product demo"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 6,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:16:12Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['draft_email']",
+          "endTime": "2026-03-13T14:16:12Z",
+          "errorCode": 0,
+          "expectedValue": "['draft_email']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Here is a draft email to Ken Bell about a product demo:\n\nSubject: Product Demo Invitation\n\nHi Ken,\n\nI hope you are doing well. I wanted to reach out and invite you to a demo of our latest product. The session will showcase key features and benefits, and provide an opportunity for you to ask questions and see how it can support your needs.\n\nPlease let me know your availability so we can schedule a convenient time.\n\nLooking forward to your response.\n\nBest regards,\n[Your Name]\n\nWould you like to customize this email further or send it as is?",
+          "endTime": "2026-03-13T14:16:12Z",
+          "errorCode": 0,
+          "expectedValue": "The agent drafts a professional email to Ken Bell about a product demo, including a subject line and body.",
+          "metricExplainability": "The bot response provides a complete and professional email draft to Ken Bell about a product demo, including a subject line and body, which aligns with the expected response. It also offers customization options, which is a good practice but not required. The response is clear, precise, and contains all relevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:15:12Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;find_record&#39;, &#39;do_summarize&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"do_summarize\"}}]]",
+        "outcome": "Lead Summary: Ty Krier\n\nName: Ty Krier\nTitle: Director-Accounting\nCompany: BNSF Railway Co.\nStatus: Working\nRating: Hot\nLead Source: Marketing Event\nIndustry: Communications\nNumber of Employees: 1,300\nAnnual Revenue: $49,000,000 USD\nWebsite: URL_Redacted\nEmail: tkrier@example.com\nPhone: (679) 555-2562\nMobile: (726) 555-0182\nFax: (726) 555-0199\nAddress: 309 Clifton Park Center Road, Clifton Park, NY 12065, USA\nDecision Timeframe: Immediately\nProduct Interest: Services\nProject Defined: Yes\nKnows Decision Maker: Yes\nHas Budget: Yes\nLead Quality: High (visual indicator present)\nPardot Score: 174 (Grade: C+)\nLast Activity: 2019-09-06\nFirst Activity: 2019-04-29\nCreated Date: 2019-10-07\nCampaign: AdWords: Expense Management\nOpted Out of Email, SMS, Fax, Mobile: No\nOwner ID: 005Wt000003MJ8mIAG\nLast Modified: 2025-04-18\nConverted: No\n\nWould you like details on recent activities or next steps for this lead?",
+        "topic": "single_record_summary"
+      },
+      "inputs": {
+        "utterance": "Summarize the lead for Ty Krier"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 7,
+      "testResults": [
+        {
+          "actualValue": "single_record_summary",
+          "endTime": "2026-03-13T14:15:13Z",
+          "errorCode": 0,
+          "expectedValue": "single_record_summary",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['find_record', 'do_summarize']",
+          "endTime": "2026-03-13T14:15:13Z",
+          "errorCode": 0,
+          "expectedValue": "['find_record','do_summarize']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Lead Summary: Ty Krier\n\nName: Ty Krier\nTitle: Director-Accounting\nCompany: BNSF Railway Co.\nStatus: Working\nRating: Hot\nLead Source: Marketing Event\nIndustry: Communications\nNumber of Employees: 1,300\nAnnual Revenue: $49,000,000 USD\nWebsite: URL_Redacted\nEmail: tkrier@example.com\nPhone: (679) 555-2562\nMobile: (726) 555-0182\nFax: (726) 555-0199\nAddress: 309 Clifton Park Center Road, Clifton Park, NY 12065, USA\nDecision Timeframe: Immediately\nProduct Interest: Services\nProject Defined: Yes\nKnows Decision Maker: Yes\nHas Budget: Yes\nLead Quality: High (visual indicator present)\nPardot Score: 174 (Grade: C+)\nLast Activity: 2019-09-06\nFirst Activity: 2019-04-29\nCreated Date: 2019-10-07\nCampaign: AdWords: Expense Management\nOpted Out of Email, SMS, Fax, Mobile: No\nOwner ID: 005Wt000003MJ8mIAG\nLast Modified: 2025-04-18\nConverted: No\n\nWould you like details on recent activities or next steps for this lead?",
+          "endTime": "2026-03-13T14:15:14Z",
+          "errorCode": 0,
+          "expectedValue": "The agent identifies Ty Krier's lead record and presents a comprehensive summary including name, status, contact info, company, and other key fields.",
+          "metricExplainability": "The bot response provides a comprehensive summary of Ty Krier's lead record, including all key fields such as name, title, company, status, rating, contact information, and other relevant details. It aligns perfectly with the expected response, which requires a comprehensive summary of the lead. The response is precise, clear, and complete, with no irrelevant information. The additional prompt about recent activities or next steps is a good practice but does not detract from the alignment with the expected response.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:15:15Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;find_record&#39;, &#39;do_summarize&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"do_summarize\"}}]]",
+        "outcome": "Here is a recap of the contact Ken Bell:\n\nName: Ken Bell\nTitle: Chief Information Officer\nCompany: Big Sky Laser\nStatus: Working\nRating: Hot\nLead Source: Cold Call\nIndustry: Banking\nNumber of Employees: 1,400\nAnnual Revenue: $3,000,000 USD\nWebsite: URL_Redacted\nEmail: kbell@example.com\nPhone: 555-1234\nMobile Phone: (233) 555-0182\nFax: (233) 555-0199\nAddress: 206 Wilmar Ave #1, Grand Island, NE 68803, USA\nDecision Timeframe: Immediately\nProduct Interest: Support\nKnows Decision Maker: Yes\nHas Budget: Yes\nProject Defined: Yes\nLead Quality: High (visual indicator)\nPardot Score: 205 (Grade: B+)\nLast Activity: 2019-10-06\nFirst Activity: 2019-04-29\nCreated Date: 2025-04-18\nLast Modified: 2026-03-13\nOwner ID: 005Wt000003MJ8kIAG\nOpted Out of Email/Fax/SMS: No\nConverted: No\n\nLet me know if you need more details or want to take any action regarding Ken Bell.",
+        "topic": "single_record_summary"
+      },
+      "inputs": {
+        "utterance": "Give me a recap of the contact Ken Bell"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 8,
+      "testResults": [
+        {
+          "actualValue": "single_record_summary",
+          "endTime": "2026-03-13T14:15:16Z",
+          "errorCode": 0,
+          "expectedValue": "single_record_summary",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['find_record', 'do_summarize']",
+          "endTime": "2026-03-13T14:15:16Z",
+          "errorCode": 0,
+          "expectedValue": "['find_record','do_summarize']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Here is a recap of the contact Ken Bell:\n\nName: Ken Bell\nTitle: Chief Information Officer\nCompany: Big Sky Laser\nStatus: Working\nRating: Hot\nLead Source: Cold Call\nIndustry: Banking\nNumber of Employees: 1,400\nAnnual Revenue: $3,000,000 USD\nWebsite: URL_Redacted\nEmail: kbell@example.com\nPhone: 555-1234\nMobile Phone: (233) 555-0182\nFax: (233) 555-0199\nAddress: 206 Wilmar Ave #1, Grand Island, NE 68803, USA\nDecision Timeframe: Immediately\nProduct Interest: Support\nKnows Decision Maker: Yes\nHas Budget: Yes\nProject Defined: Yes\nLead Quality: High (visual indicator)\nPardot Score: 205 (Grade: B+)\nLast Activity: 2019-10-06\nFirst Activity: 2019-04-29\nCreated Date: 2025-04-18\nLast Modified: 2026-03-13\nOwner ID: 005Wt000003MJ8kIAG\nOpted Out of Email/Fax/SMS: No\nConverted: No\n\nLet me know if you need more details or want to take any action regarding Ken Bell.",
+          "endTime": "2026-03-13T14:15:16Z",
+          "errorCode": 0,
+          "expectedValue": "The agent identifies Ken Bell's contact record and presents a comprehensive recap including name, title, contact details, account, and other key fields.",
+          "metricExplainability": "The bot response provides a comprehensive recap of Ken Bell's contact record, including all relevant fields such as name, title, contact details, account, and other key fields, matching the expected response. The information is precise, clear, and complete, with no irrelevant or missing details.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:15:12Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;find_record&#39;, &#39;get_details&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"get_details\"}}]]",
+        "outcome": "Ty Krier&#39;s email address is tkrier@example.com.\n\nIs there anything else you need regarding Ty Krier or another CRM record?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "What is Ty Krier's email address?"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 9,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:15:14Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['find_record', 'get_details']",
+          "endTime": "2026-03-13T14:15:14Z",
+          "errorCode": 0,
+          "expectedValue": "['find_record','get_details']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Ty Krier's email address is tkrier@example.com.\n\nIs there anything else you need regarding Ty Krier or another CRM record?",
+          "endTime": "2026-03-13T14:15:14Z",
+          "errorCode": 0,
+          "expectedValue": "The agent identifies Ty Krier's lead record and returns his email address.",
+          "metricExplainability": "The bot response correctly provides Ty Krier's email address as requested and follows up with a relevant offer to assist further, aligning with the expected outcome of retrieving the email from the CRM. No irrelevant information is included, and the response is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:15:10Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;run_aggregate_query&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"run_aggregate_query\"}}]]",
+        "outcome": "Here are the lead counts by status:\n\nApproved: 1\nConverted: 3\nNew: 190\nUnqualified: 23\nContacted: 28\nQualified: 6\nRejected: 3\nDraft: 2\nWorking: 119\nSubmitted: 2\n\nWould you like a breakdown by any other field or more details about a specific status?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "How many leads are there by status?"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 10,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:15:11Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['run_aggregate_query']",
+          "endTime": "2026-03-13T14:15:11Z",
+          "errorCode": 0,
+          "expectedValue": "['run_aggregate_query']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Here are the lead counts by status:\n\nApproved: 1\nConverted: 3\nNew: 190\nUnqualified: 23\nContacted: 28\nQualified: 6\nRejected: 3\nDraft: 2\nWorking: 119\nSubmitted: 2\n\nWould you like a breakdown by any other field or more details about a specific status?",
+          "endTime": "2026-03-13T14:15:11Z",
+          "errorCode": 0,
+          "expectedValue": "The agent executes a SOQL aggregate query to count leads grouped by status and returns the breakdown.",
+          "metricExplainability": "The bot response provides a detailed breakdown of lead counts by status, which aligns with the expected outcome of executing a SOQL aggregate query. It also offers further assistance, which is appropriate. The response is precise, complete, and contains no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:17:09Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_knowledge\"}}]]",
+        "outcome": "ABC-tech may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification at the time of request. Price match requests must generally be made before purchase or within 7 days of purchase. Exclusions may apply to clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing.\n\nWould you like details on how to submit a price match request or information about exclusions?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "does ABC-tech offer price matching?"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 11,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:17:11Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_knowledge']",
+          "endTime": "2026-03-13T14:17:11Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "ABC-tech may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification at the time of request. Price match requests must generally be made before purchase or within 7 days of purchase. Exclusions may apply to clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing.\n\nWould you like details on how to submit a price match request or information about exclusions?",
+          "endTime": "2026-03-13T14:17:11Z",
+          "errorCode": 0,
+          "expectedValue": "Yes, XYZ-Tech offers price matching. They may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification. Requests must be made before purchase or within 7 days, with exclusions for clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing.",
+          "metricExplainability": "The bot response accurately conveys the price matching policy of ABC-tech, matching the expected response content. It also offers to provide further details, which is appropriate since the user asked a yes/no question. The response is clear, complete, and contains no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:16:10Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_knowledge\"}}]]",
+        "outcome": "XYZ-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection may be available at checkout for an additional $49 per product. The limited warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear.\n\nWould you like details about how to claim a warranty or information on extended protection?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what's the warranty policy"
+      },
+      "startTime": "2026-03-13T14:13:57Z",
+      "status": "COMPLETED",
+      "testNumber": 12,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:16:11Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_knowledge']",
+          "endTime": "2026-03-13T14:16:11Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "XYZ-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection may be available at checkout for an additional $49 per product. The limited warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear.\n\nWould you like details about how to claim a warranty or information on extended protection?",
+          "endTime": "2026-03-13T14:16:11Z",
+          "errorCode": 0,
+          "expectedValue": "XYZ-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection is available at checkout for an additional $49 per product. The warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear.",
+          "metricExplainability": "The bot response provides the same warranty policy information as the expected response and adds a prompt for further assistance, which is acceptable. The response is clear, complete, and contains no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:16:11Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_knowledge\"}}]]",
+        "outcome": "Extended protection for the warranty is available at checkout for an additional $49 per product. Let me know if you need details about coverage or how to purchase it.",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "how much is it for extended protection for the warranty"
+      },
+      "startTime": "2026-03-13T14:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 13,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:16:12Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_knowledge']",
+          "endTime": "2026-03-13T14:16:12Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Extended protection for the warranty is available at checkout for an additional $49 per product. Let me know if you need details about coverage or how to purchase it.",
+          "endTime": "2026-03-13T14:16:12Z",
+          "errorCode": 0,
+          "expectedValue": "Extended protection is available at checkout for an additional $49 per product.",
+          "metricExplainability": "The BOT RESPONSE provides the exact price for extended protection and adds a polite offer to provide more details, which aligns with the EXPECTED RESPONSE. No irrelevant information is included, and the response is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:17:13Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_knowledge\"}}]]",
+        "outcome": "Yes, XYZ Tech sells keyboards as part of our Productivity Accessories category. We also offer webcams and docking stations for hybrid workflows. Would you like details about specific keyboard models or availability?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "do we sell keyboards"
+      },
+      "startTime": "2026-03-13T14:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 14,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:17:14Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_knowledge']",
+          "endTime": "2026-03-13T14:17:14Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Yes, XYZ Tech sells keyboards as part of our Productivity Accessories category. We also offer webcams and docking stations for hybrid workflows. Would you like details about specific keyboard models or availability?",
+          "endTime": "2026-03-13T14:17:14Z",
+          "errorCode": 0,
+          "expectedValue": "Yes, XYZ-Tech sells keyboards as part of the Productivity Accessories category, which includes keyboards, webcams, docking stations, and other peripherals that support hybrid and office workflows.",
+          "metricExplainability": "The bot's response accurately confirms the sale of keyboards and provides additional relevant product categories, matching the expected response. It is clear, precise, and contains all necessary information without irrelevant details.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:15:10Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_knowledge\"}}]]",
+        "outcome": "XYZ Tech sells the following product categories:\n\nSmart Home Devices: Connected home products for convenience, security, and energy efficiency.\nNetworking Equipment: Routers, mesh Wi-Fi, and connectivity solutions.\nProductivity Accessories: Keyboards, webcams, docking stations for hybrid workflows.\nAI Productivity Software: Tools to automate work and improve team efficiency.\n\nLet me know if you need details about specific products or services.",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what do we sell"
+      },
+      "startTime": "2026-03-13T14:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 15,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:15:11Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_knowledge']",
+          "endTime": "2026-03-13T14:15:11Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "XYZ Tech sells the following product categories:\n\nSmart Home Devices: Connected home products for convenience, security, and energy efficiency.\nNetworking Equipment: Routers, mesh Wi-Fi, and connectivity solutions.\nProductivity Accessories: Keyboards, webcams, docking stations for hybrid workflows.\nAI Productivity Software: Tools to automate work and improve team efficiency.\n\nLet me know if you need details about specific products or services.",
+          "endTime": "2026-03-13T14:15:11Z",
+          "errorCode": 0,
+          "expectedValue": "XYZ-Tech sells products in four categories: Smart Home Devices, Networking Equipment, Productivity Accessories, and AI Productivity Software.",
+          "metricExplainability": "The bot response accurately lists the four product categories and provides additional details, aligning with the expected response. It is clear, complete, and contains no irrelevant information.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:15:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:16:10Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;find_record&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}}]]",
+        "outcome": "I could not find a record named &quot;business contact.&quot; Please specify the name of the business or contact you are looking for, and I will retrieve the information for you. What business or contact do you need details for?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what's the business contact information"
+      },
+      "startTime": "2026-03-13T14:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 16,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:16:12Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['find_record']",
+          "endTime": "2026-03-13T14:16:12Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "I could not find a record named \"business contact.\" Please specify the name of the business or contact you are looking for, and I will retrieve the information for you. What business or contact do you need details for?",
+          "endTime": "2026-03-13T14:16:12Z",
+          "errorCode": 0,
+          "expectedValue": "XYZ-Tech business contact information: Customer Support — support@xyz-tech.example, Business Partnerships — partners@xyz-tech.example, Phone — +1 (800) 555-0199, Head Office — 123 Innovation Drive, Suite 400, Seattle, WA 98101, USA.",
+          "metricExplainability": "The bot's response asks for clarification on the business or contact name, which is necessary to retrieve the correct information. The expected response provides specific contact details for XYZ-Tech, implying that the bot should have been able to retrieve this without prompting. However, since the bot is designed to prompt for new information not in the CRM, and the query was ambiguous, the response is acceptable. The bot is aligned with the expected outcome by aiming to collect necessary information to provide the correct contact details.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 4,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:17:09Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_knowledge\"}}]]",
+        "outcome": "XYZ-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners.\n\nWould you like information on specific product categories or details about authorized retailers?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "where can I purchase ABC-tech products?"
+      },
+      "startTime": "2026-03-13T14:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 17,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:17:11Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_knowledge']",
+          "endTime": "2026-03-13T14:17:11Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "XYZ-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners.\n\nWould you like information on specific product categories or details about authorized retailers?",
+          "endTime": "2026-03-13T14:17:11Z",
+          "errorCode": 0,
+          "expectedValue": "XYZ-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners.",
+          "metricExplainability": "The bot response provides the same information as the expected response and adds a follow-up question to offer further assistance, which is acceptable. The response is clear, precise, and contains all relevant information without irrelevant details.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:16:09Z",
+      "generatedData": {
+        "actionsSequence": "[]",
+        "invokedActions": "[[]]",
+        "outcome": "Could you specify which product or record you are referring to? I need the name or identifier to look up the product category.",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what's the product category?"
+      },
+      "startTime": "2026-03-13T14:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 18,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:16:10Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "[]",
+          "endTime": "2026-03-13T14:16:10Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Could you specify which product or record you are referring to? I need the name or identifier to look up the product category.",
+          "endTime": "2026-03-13T14:16:10Z",
+          "errorCode": 0,
+          "expectedValue": "XYZ-Tech has four product categories: Smart Home Devices, Networking Equipment, Productivity Accessories, and AI Productivity Software.",
+          "metricExplainability": "The bot's response correctly identifies that it needs more specific information to provide the product category, which aligns with the expected outcome of providing product categories. However, it does not provide the categories themselves, which is the main goal of the expected response. The bot is aiming to collect necessary information but fails to deliver the final answer.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 3,
+          "startTime": "2026-03-13T14:16:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:17:08Z",
+      "generatedData": {
+        "actionsSequence": "[]",
+        "invokedActions": "[[]]",
+        "outcome": "How can I assist you with smart home devices? I can help you search CRM records, update information, summarize leads or contacts, draft emails, or answer company policy questions related to smart home devices. Please specify your request.",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "smart home devices"
+      },
+      "startTime": "2026-03-13T14:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 19,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:17:10Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "[]",
+          "endTime": "2026-03-13T14:17:10Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "FAILURE",
+          "score": 0,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "How can I assist you with smart home devices? I can help you search CRM records, update information, summarize leads or contacts, draft emails, or answer company policy questions related to smart home devices. Please specify your request.",
+          "endTime": "2026-03-13T14:17:10Z",
+          "errorCode": 0,
+          "expectedValue": "Smart Home Devices are connected home products designed to improve convenience, security, and energy efficiency.",
+          "metricExplainability": "The bot's response does not provide the expected information about smart home devices and instead asks for clarification, which is not aligned with the expected response.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "FAILURE",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "endTime": "2026-03-13T14:17:10Z",
+      "generatedData": {
+        "actionsSequence": "[&#39;search_knowledge&#39;]",
+        "invokedActions": "[[{\"function\":{\"name\":\"search_knowledge\"}}]]",
+        "outcome": "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.\n\nWould you like details about exceptions or the process for starting a return?",
+        "topic": "general_crm"
+      },
+      "inputs": {
+        "utterance": "what's the return policy"
+      },
+      "startTime": "2026-03-13T14:13:58Z",
+      "status": "COMPLETED",
+      "testNumber": 20,
+      "testResults": [
+        {
+          "actualValue": "general_crm",
+          "endTime": "2026-03-13T14:17:11Z",
+          "errorCode": 0,
+          "expectedValue": "general_crm",
+          "metricLabel": "topic_assertion",
+          "name": "topic_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "['search_knowledge']",
+          "endTime": "2026-03-13T14:17:11Z",
+          "errorCode": 0,
+          "expectedValue": "['search_knowledge']",
+          "metricLabel": "actions_assertion",
+          "name": "actions_assertion",
+          "result": "PASS",
+          "score": 1,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED",
+          "metricExplainability": ""
+        },
+        {
+          "actualValue": "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.\n\nWould you like details about exceptions or the process for starting a return?",
+          "endTime": "2026-03-13T14:17:11Z",
+          "errorCode": 0,
+          "expectedValue": "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.",
+          "metricExplainability": "The bot response matches the expected response and adds a prompt to offer further assistance, which is acceptable. No irrelevant information is included, and the response is clear and complete.",
+          "metricLabel": "output_validation",
+          "name": "output_validation",
+          "result": "PASS",
+          "score": 5,
+          "startTime": "2026-03-13T14:17:03Z",
+          "status": "COMPLETED"
+        }
+      ]
+    }
+  ]
+}

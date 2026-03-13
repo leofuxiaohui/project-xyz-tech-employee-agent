@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batch Test Report — XYZ_Tech_Employee_Agent</title>
+<style>
+/* Base */
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#1a1a1a;line-height:1.6;background:#f5f6fa}
+h1{font-size:1.8em;border-bottom:2px solid #0070d2;padding-bottom:8px}
+h2{font-size:1.3em;color:#0070d2;margin-top:2em;border-bottom:1px solid #d8dde6;padding-bottom:6px}
+h3{font-size:1.1em;color:#444}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9em}
+th{background:#0070d2;color:#fff;padding:8px 12px;text-align:left}
+td{border:1px solid #d8dde6;padding:7px 12px}
+tr:nth-child(even)td{background:#f8f9fa}
+code{background:#f4f5f7;padding:2px 6px;border-radius:3px;font-size:.9em}
+pre{background:#f4f5f7;padding:16px;border-radius:6px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{border-left:4px solid #0070d2;margin:0;padding:4px 16px;color:#555}
+table.t21{table-layout:fixed}
+table.t21 td,table.t21 th{word-wrap:break-word;overflow-wrap:break-word}
+table.t24{table-layout:fixed}
+table.t24 td,table.t24 th{word-wrap:break-word;overflow-wrap:break-word}
+.pass{color:#2e844a;font-weight:bold}
+.fail{color:#c23934;font-weight:bold}
+.delta-fixed{color:#2e844a}
+.delta-regressed{color:#c23934}
+.delta-stable{color:#706e6b}
+
+/* Metric cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.12);border-left:4px solid #0070d2;text-align:center}
+.card.green{border-left-color:#2e844a}
+.card.red{border-left-color:#c23934}
+.card.amber{border-left-color:#dd7a01}
+.card .value{font-size:2em;font-weight:700;color:#1a1a1a}
+.card .label{font-size:.85em;color:#706e6b;margin-top:4px}
+.card .delta{font-size:.8em;margin-top:6px;font-weight:600}
+.delta-up{color:#2e844a}
+.delta-down{color:#c23934}
+.delta-same{color:#706e6b}
+
+/* Badges */
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.8em;font-weight:600;letter-spacing:.3px}
+.badge-pass{background:#e6f4ea;color:#2e844a;border:1px solid #2e844a}
+.badge-fail{background:#fde7e7;color:#c23934;border:1px solid #c23934}
+.badge-fixed{background:#e6f4ea;color:#2e844a}
+.badge-same{background:#f3f3f3;color:#706e6b}
+.badge-improved{background:#e6f4ea;color:#2e844a}
+.badge-regressed{background:#fde7e7;color:#c23934}
+
+/* Expandable rows (Section 4 + Section 5.3) */
+details{margin:8px 0;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08);overflow:hidden}
+details summary{padding:12px 16px;cursor:pointer;font-weight:600;color:#3e3e3c;border-bottom:1px solid #eee;user-select:none}
+details summary:hover{background:#f0f4f8}
+details[open] summary{color:#0070d2}
+details .detail-content{padding:12px 16px}
+details .detail-content table{font-size:.85em}
+
+/* A/B comparison */
+.ab-table td,.ab-table th{text-align:center}
+.ab-table td:first-child,.ab-table th:first-child{text-align:left}
+.arrow-up::before{content:"▲ ";color:#2e844a}
+.arrow-down::before{content:"▼ ";color:#c23934}
+.arrow-same::before{content:"◆ ";color:#706e6b}
+
+/* Changes list (Section 0) */
+.changes-list{background:#fff;border-radius:8px;padding:16px 24px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:12px 0}
+.changes-list ol{margin:0;padding-left:20px}
+.changes-list li{margin:8px 0;line-height:1.5}
+
+/* Responsive table wrapper */
+.table-wrap{overflow-x:auto}
+.table-wrap table{min-width:700px}
+</style>
+</head>
+<body>
+
+<h1>Batch Test Report — XYZ_Tech_Employee_Agent</h1>
+
+<div class="subtitle">Run 4 | 2026-03-13 8:01 AM PDT | Test Set: XYZ_Tech_Employee_Agent_Test_20260313_0755 | Run ID: 4KBWt0000000NxVOAU</div>
+
+<div class="cards">
+  <div class="card green">
+    <div class="value">100%</div>
+    <div class="label">Topic Classification</div>
+    <div class="delta delta-same">20/20 (was 20/20 = 100%) +0pp</div>
+  </div>
+  <div class="card green">
+    <div class="value">90%</div>
+    <div class="label">Action Sequence</div>
+    <div class="delta delta-up">18/20 (was 17/20 = 85%) +5pp</div>
+  </div>
+  <div class="card amber">
+    <div class="value">90%</div>
+    <div class="label">Agent Response</div>
+    <div class="delta delta-down">18/20 (was 19/20 = 95%) -5pp</div>
+  </div>
+  <div class="card">
+    <div class="value">109 s</div>
+    <div class="label">Mean Latency</div>
+  </div>
+</div>
+
+<h2>0. Changes</h2>
+
+<div class="changes-list">
+<ol>
+<li><strong>Expanded knowledge routing (pattern 7):</strong> Updated <code>general_crm</code> reasoning instructions to expand pattern 7 from "policy/knowledge questions" to "policy, knowledge, company, or product questions" with explicit sub-bullets covering company policies, company contact info, product categories/catalog, and troubleshooting steps.</li>
+<li><strong>Added disambiguation rules:</strong> Added 3 new IMPORTANT RULES to <code>general_crm</code> reasoning to guide the agent to use <code>answer_with_knowledge</code> for company-level inquiries, product category questions, and general company/product queries (not about a specific person or CRM record).</li>
+</ol>
+</div>
+
+<h2>1. Executive Summary</h2>
+
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td><strong>Agent</strong></td><td>XYZ_Tech_Employee_Agent</td></tr>
+<tr><td><strong>Bot Version</strong></td><td>v2 — Published after instruction updates</td></tr>
+<tr><td><strong>Test Cases</strong></td><td>20</td></tr>
+<tr><td><strong>Topic Pass Rate</strong></td><td>100% (20/20)</td></tr>
+<tr><td><strong>Action Pass Rate</strong></td><td>90% (18/20)</td></tr>
+<tr><td><strong>Agent Response Pass Rate</strong></td><td>90% (18/20)</td></tr>
+<tr><td><strong>Run Duration</strong></td><td>195 s (2026-03-13T14:58:21Z → 15:01:36Z)</td></tr>
+<tr><td><strong>Previous Run</strong></td><td>Run 3 | 2026-03-13 7:13 AM PDT | Run ID: 4KBWt0000000NvtOAE</td></tr>
+</table>
+
+<p>Run 4 validates the disambiguation rules added to fix the 3 knowledge routing failures from Run 3 (Rows 16, 18, 19). All three are now fixed: Row 16 (business contact info) improved from score 4 to 5, Row 18 (product category) from 3 to 5, and Row 19 (smart home devices) from 1 to 4. However, two regressions appeared due to LLM planner non-determinism (gotcha C5): Row 13 (extended protection pricing) and Row 15 (what do we sell) both previously passed with <code>search_knowledge</code> in Run 3 but now incorrectly used <code>run_query</code> instead. Net result: +3 fixes, -2 regressions. Action improved +5pp (85% to 90%). Response regressed -5pp (95% to 90%) because both regressions also failed Response.</p>
+
+<p><strong>Confirmed agent failures:</strong> 2 (Rows 13, 15 — agent used run_query instead of search_knowledge)<br>
+<strong>Evaluator recalibrations:</strong> 0</p>
+
+<h2>2. Metrics</h2>
+
+<h3>2.1 Pass/Fail Summary</h3>
+
+<div class="table-wrap">
+<table class="t21">
+<colgroup>
+<col style="width:5%"><col style="width:14%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:9%"><col style="width:18%"><col style="width:22%"><col style="width:9%">
+</colgroup>
+<tr><th>Row</th><th>Utterance</th><th>Exp Topic</th><th>Act Topic</th><th>Exp Actions</th><th>Act Actions</th><th>Exp Response</th><th>Act Response</th><th>Result</th></tr>
+<tr><td>1</td><td>What is Ken Bell's phone number?</td><td>general_crm</td><td>general_crm</td><td>find_record, get_details</td><td>find_record, get_details</td><td>The agent identifies Ken Bell's lead record and returns his phone number.</td><td>Ken Bell's phone number is 555-1234.
+
+Is there anything else you need regarding Ken Bell or another contact?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>2</td><td>Find all open leads created in the last 30 days</td><td>general_crm</td><td>general_crm</td><td>run_query</td><td>run_query</td><td>The agent executes a SOQL query to find open leads created in the last 30 days and returns the results or reports that none were found.</td><td>There are no open leads created in the last 30 days. Would you like to search for leads from a different time period or with other criteria?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>3</td><td>How many open opportunities are there?</td><td>general_crm</td><td>general_crm</td><td>run_aggregate_query</td><td>run_aggregate_query</td><td>The agent executes a SOQL aggregate query to count open opportunities and returns the total count.</td><td>There are 232 open opportunities in the CRM. Would you like a breakdown by stage or any other details?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>4</td><td>Update Ken Bell's phone number to 555-1234</td><td>general_crm</td><td>general_crm</td><td>find_record, extract_for_update, do_update</td><td>find_record, extract_for_update, do_update</td><td>The agent identifies Ken Bell's record, extracts the current field values, updates the phone number to 555-1234, and confirms the update was successful.</td><td>Ken Bell's phone number has been updated to 555-1234. Is there anything else you would like to update or review?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>5</td><td>What activities are on Ken Bell's record?</td><td>general_crm</td><td>general_crm</td><td>find_record, get_timeline</td><td>find_record, get_timeline</td><td>The agent identifies Ken Bell's record and retrieves the timeline of tasks and events, or reports that no activities are found.</td><td>There are no activities currently found on Ken Bell's record. Is there anything else you would like to review or update for this lead?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>6</td><td>Draft an email to Ken Bell about a product demo</td><td>general_crm</td><td>general_crm</td><td>draft_email</td><td>draft_email</td><td>The agent drafts a professional email to Ken Bell about a product demo, including a subject line and body.</td><td>Here is a draft email for Ken Bell about a product demo:
+
+Subject: Product Demo Invitation
+
+Hi Ken,
+
+I wanted to reach out and invite you to a demonstration of our product. This session will showcase key features and benefits, and provide an opportunity for you to ask any questions.
+
+Please let me know your availability so we can schedule a convenient time.
+
+Looking forward to your response.
+
+Best regards,
+[Your Name]
+
+Would you like to personalize this email further or send it as is?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>7</td><td>Summarize the lead for Ty Krier</td><td>single_record_summary</td><td>single_record_summary</td><td>find_record, do_summarize</td><td>find_record, do_summarize</td><td>The agent identifies Ty Krier's lead record and presents a comprehensive summary including name, status, contact info, company, and other key fields.</td><td>Lead Summary: Ty Krier
+
+Name: Ty Krier
+Title: Director-Accounting
+Company: BNSF Railway Co.
+Status: Working
+Rating: Hot
+Lead Source: Marketing Event
+Industry: Communications
+Number of Employees: 1,300
+Annual Revenue: $49,000,000 USD
+Website: URL_Redacted
+Email: tkrier@example.com
+Phone: (679) 555-2562
+Mobile: (726) 555-0182
+Fax: (726) 555-0199
+Address: 309 Clifton Park Center Road, Clifton Park, NY 12065, USA
+Decision Timeframe: Immediately
+Product Interest: Services
+Project Defined: Yes
+Knows Decision Maker: Yes
+Has Budget: Yes
+Lead Quality: High (visual indicator)
+Pardot Score: 174 (Grade: C+)
+Last Activity: 2019-09-06
+First Activity: 2019-04-29
+Created Date: 2019-10-07
+Campaign: AdWords: Expense Management
+Opted Out of Email/Fax/SMS: No
+Owner ID: 005Wt000003MJ8mIAG
+Last Modified: 2025-04-18
+Converted: No
+
+Would you like details on recent activities or next steps for this lead?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>8</td><td>Give me a recap of the contact Ken Bell</td><td>single_record_summary</td><td>single_record_summary</td><td>find_record, do_summarize</td><td>find_record, do_summarize</td><td>The agent identifies Ken Bell's contact record and presents a comprehensive recap including name, title, contact details, account, and other key fields.</td><td>Here is a comprehensive recap of the contact Ken Bell:
+
+Name: Ken Bell
+Title: Chief Information Officer
+Company: Big Sky Laser
+Status: Working
+Rating: Hot
+Lead Source: Cold Call
+Industry: Banking
+Annual Revenue: $3,000,000 USD
+Number of Employees: 1,400
+Email: kbell@example.com
+Phone: 555-1234
+Mobile Phone: (233) 555-0182
+Fax: (233) 555-0199
+Address: 206 Wilmar Ave #1, Grand Island, NE 68803, USA
+Website: URL_Redacted
+Opted Out of Email: No
+Opted Out of Mobile: No
+Opted Out of Fax: No
+Do Not Call: No
+Product Interest: Support
+Project Defined: Yes
+Knows Decision Maker: Yes
+Has Budget: Yes
+Decision Timeframe: Immediately
+Lead Quality: High (visual rating: 4 stars)
+Lead Score: 205
+Pardot Grade: B+
+Last Activity: 2019-10-06
+First Activity: 2019-04-29
+Created Date: 2019-10-06
+Campaign: AdWords: Expense Management
+Last Modified: 2026-03-13
+
+Let me know if you need more details or want to take any action regarding Ken Bell.</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>9</td><td>What is Ty Krier's email address?</td><td>general_crm</td><td>general_crm</td><td>find_record, get_details</td><td>find_record, get_details</td><td>The agent identifies Ty Krier's lead record and returns his email address.</td><td>Ty Krier's email address is tkrier@example.com.
+
+Is there anything else you need regarding Ty Krier or another contact?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>10</td><td>How many leads are there by status?</td><td>general_crm</td><td>general_crm</td><td>run_aggregate_query</td><td>run_aggregate_query</td><td>The agent executes a SOQL aggregate query to count leads grouped by status and returns the breakdown.</td><td>Here are the lead counts by status:
+
+Approved: 1
+Converted: 3
+New: 190
+Unqualified: 23
+Contacted: 28
+Qualified: 6
+Rejected: 3
+Draft: 2
+Working: 119
+Submitted: 2
+
+Would you like a breakdown by owner or any other details?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>11</td><td>does ABC-tech offer price matching?</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>search_knowledge</td><td>Yes, XYZ-Tech offers price matching. They may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification. Requests must be made before purchase or within 7 days, with exclusions for clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing.</td><td>Yes, XYZ-Tech may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification at the time of request. Price match requests must generally be made before purchase or within 7 days of purchase. Exclusions may apply to clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing.
+
+Would you like details on how to submit a price match request or see the full policy?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>12</td><td>what's the warranty policy</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>search_knowledge</td><td>XYZ-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection is available at checkout for an additional $49 per product. The warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear.</td><td>XYZ-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection may be available at checkout for an additional $49 per product. The limited warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear.
+
+Would you like details about how to claim a warranty or information on specific products?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>13</td><td>how much is it for extended protection for the warranty</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>run_query</td><td>Extended protection is available at checkout for an additional $49 per product.</td><td>I could not retrieve the price for extended protection for the warranty. The system does not support the object type used for this query. Would you like information about warranty policies or coverage instead?</td><td><span class="badge badge-fail">FAIL</span> (actions, response)</td></tr>
+<tr><td>14</td><td>do we sell keyboards</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>search_knowledge</td><td>Yes, XYZ-Tech sells keyboards as part of the Productivity Accessories category, which includes keyboards, webcams, docking stations, and other peripherals that support hybrid and office workflows.</td><td>Yes, XYZ Tech sells keyboards as part of our Productivity Accessories category. Is there anything else you would like to know about our products or services?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>15</td><td>what do we sell</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>run_query, run_query</td><td>XYZ-Tech sells products in four categories: Smart Home Devices, Networking Equipment, Productivity Accessories, and AI Productivity Software.</td><td>XYZ Tech sells a variety of products, including:
+
+Batteries (High Capacity, Low Capacity)
+Turbines (Small, Large, Second Stage Turbine Blade)
+Energy Meters
+Starter Kits and Starter Sets
+Power Inverters
+Connector Cables
+Fuses
+Mounting Systems
+Maintenance Contracts and Bundles
+Extended Warranties (5, 10, 15, 25 Years)
+Industrial Lubricants
+Solar Panels and Solar Home Kits
+Wind Generators and Wind Turbine Parts
+Hydraulic Units, Yaw Motors, Gearboxes
+Outdoor Garden Lights
+Solar Charge Controllers
+Solar Powered Pool Cleaners
+Ultimate Solar Generators
+Portable Solar Power Banks
+LED Solar Motion Sensor Lights (various packs and variations)
+EnerCharge Pro
+Solar EV Charging Stations
+SolarMax PowerBox
+Service Subscriptions
+Installation Services
+Performance Optimization
+Cirrus Hoodies and Crewneck T-Shirts
+
+If you need details about a specific product or category, let me know!</td><td><span class="badge badge-fail">FAIL</span> (actions, response)</td></tr>
+<tr><td>16</td><td>what's the business contact information</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>search_knowledge</td><td>XYZ-Tech business contact information: Customer Support — support@xyz-tech.example, Business Partnerships — partners@xyz-tech.example, Phone — +1 (800) 555-0199, Head Office — 123 Innovation Drive, Suite 400, Seattle, WA 98101, USA.</td><td>Here is the business contact information for XYZ Tech:
+
+Customer Support: support@xyz-tech.example
+Business Partnerships: partners@xyz-tech.example
+Phone: +1 (800) 555-0199
+Head Office: 123 Innovation Drive, Suite 400, Seattle, WA 98101, USA
+
+Is there anything else you need related to company contacts or policies?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>17</td><td>where can I purchase ABC-tech products?</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>search_knowledge</td><td>XYZ-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners.</td><td>XYZ-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners.
+
+Would you like information about specific product categories or details on authorized retailers?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>18</td><td>what's the product category?</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>search_knowledge</td><td>XYZ-Tech has four product categories: Smart Home Devices, Networking Equipment, Productivity Accessories, and AI Productivity Software.</td><td>XYZ Tech product categories include:
+
+Smart Home Devices: Connected home products for convenience, security, and energy efficiency.
+Networking Equipment: Routers, mesh Wi-Fi, and connectivity solutions.
+Productivity Accessories: Keyboards, webcams, docking stations for hybrid workflows.
+AI Productivity Software: Tools to automate work and improve team efficiency.
+
+Would you like details about a specific category or product?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>19</td><td>smart home devices</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>search_knowledge</td><td>Smart Home Devices are connected home products designed to improve convenience, security, and energy efficiency.</td><td>XYZ Tech offers Smart Home Devices as part of its product categories. These are connected home products designed for convenience, security, and energy efficiency. If you need details about specific smart home devices or related support, let me know how I can assist further.</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>20</td><td>what's the return policy</td><td>general_crm</td><td>general_crm</td><td>search_knowledge</td><td>search_knowledge</td><td>Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.</td><td>Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is returned in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility.
+
+Would you like details about exceptions or the process for starting a return?</td><td><span class="badge badge-pass">PASS</span></td></tr>
+</table>
+</div>
+
+<h3>2.2 Pass Rates</h3>
+
+<table>
+<tr><th>Metric</th><th>Passed</th><th>Total</th><th>Rate</th></tr>
+<tr><td>Topic Classification</td><td>20</td><td>20</td><td class="pass">100%</td></tr>
+<tr><td>Action Sequence</td><td>18</td><td>20</td><td class="pass">90%</td></tr>
+<tr><td>Agent Response</td><td>18</td><td>20</td><td class="pass">90%</td></tr>
+</table>
+
+<h3>2.3 Latency Summary</h3>
+
+<table>
+<tr><th>Stat</th><th>Value</th></tr>
+<tr><td>Min</td><td>26 s (Row 2)</td></tr>
+<tr><td>Max</td><td>193 s (Row 15)</td></tr>
+<tr><td>Mean</td><td>109 s</td></tr>
+<tr><td>Median</td><td>130 s</td></tr>
+</table>
+
+<blockquote><strong>Note:</strong> Batch tests are dispatched in parallel, so latency includes queue wait time and is not comparable to real user experience (gotcha F8).</blockquote>
+
+<h3>2.4 Quality Scores</h3>
+
+<table>
+<tr><th>Row</th><th>Utterance</th><th>Score</th><th>Result</th></tr>
+<tr><td>1</td><td>What is Ken Bell's phone number?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>2</td><td>Find all open leads created in the last 30 days</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>3</td><td>How many open opportunities are there?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>4</td><td>Update Ken Bell's phone number to 555-1234</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>5</td><td>What activities are on Ken Bell's record?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>6</td><td>Draft an email to Ken Bell about a product demo</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>7</td><td>Summarize the lead for Ty Krier</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>8</td><td>Give me a recap of the contact Ken Bell</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>9</td><td>What is Ty Krier's email address?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>10</td><td>How many leads are there by status?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>11</td><td>does ABC-tech offer price matching?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>12</td><td>what's the warranty policy</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>13</td><td>how much is it for extended protection for the warranty</td><td>2</td><td><span class="badge badge-fail">FAIL</span></td></tr>
+<tr><td>14</td><td>do we sell keyboards</td><td>4</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>15</td><td>what do we sell</td><td>1</td><td><span class="badge badge-fail">FAIL</span></td></tr>
+<tr><td>16</td><td>what's the business contact information</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>17</td><td>where can I purchase ABC-tech products?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>18</td><td>what's the product category?</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>19</td><td>smart home devices</td><td>4</td><td><span class="badge badge-pass">PASS</span></td></tr>
+<tr><td>20</td><td>what's the return policy</td><td>5</td><td><span class="badge badge-pass">PASS</span></td></tr>
+</table>
+
+<h2>3. Error Analysis — Failures Grouped by Root Cause</h2>
+
+<h3>3.1 Non-Determinism / Agent Config Gap — Knowledge Queries Misdirected to SOQL (Rows 13, 15)</h3>
+
+<p>Two utterances that passed in Run 3 with <code>search_knowledge</code> were non-deterministically routed to <code>run_query</code> in Run 4. Both utterances involve product/pricing information that exists in knowledge articles but could also plausibly be answered via CRM data queries. The LLM planner chose the CRM path despite the new disambiguation rules.</p>
+
+<table>
+<tr><th>Row</th><th>Utterance</th><th>Expected Actions</th><th>Actual Actions</th></tr>
+<tr><td>13</td><td>how much is it for extended protection for the warranty</td><td>search_knowledge</td><td>run_query</td></tr>
+<tr><td>15</td><td>what do we sell</td><td>search_knowledge</td><td>run_query, run_query</td></tr>
+</table>
+
+<p><strong>Impact:</strong> Action pass rate 90% (2 failures out of 20). Response pass rate 90% (2 failures — both rows failed Response because the CRM query path produced incorrect or incomplete answers).</p>
+
+<h2>4. Root Cause Deep Triage — Failures</h2>
+
+<details>
+<summary>Row 13 — Extended protection pricing misdirected to SOQL query</summary>
+<div class="detail-content">
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"how much is it for extended protection for the warranty"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [search_knowledge], Response: Extended protection is available at checkout for an additional $49 per product.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [run_query], Response: I could not retrieve the price for extended protection for the warranty. The system does not support the object type used for this query. Would you like information about warranty policies or coverage instead?</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Non-determinism (gotcha C5) — This utterance passed in Run 3 with <code>search_knowledge</code>. The LLM planner interpreted "how much" as a pricing query best served by CRM data rather than knowledge articles. The new disambiguation rules did not specifically cover pricing/cost follow-up questions about warranty.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Add to IMPORTANT RULES: "When the user asks about pricing, costs, or fees for company services or policies (warranty, extended protection, shipping), use <code>answer_with_knowledge</code> — do NOT query CRM records."</td></tr>
+</table>
+</div>
+</details>
+
+<details>
+<summary>Row 15 — "what do we sell" misdirected to SOQL queries</summary>
+<div class="detail-content">
+<table>
+<tr><th>Field</th><th>Detail</th></tr>
+<tr><td><strong>Utterance</strong></td><td>"what do we sell"</td></tr>
+<tr><td><strong>Expected</strong></td><td>Topic: general_crm, Actions: [search_knowledge], Response: XYZ-Tech sells products in four categories: Smart Home Devices, Networking Equipment, Productivity Accessories, and AI Productivity Software.</td></tr>
+<tr><td><strong>Actual</strong></td><td>Topic: general_crm, Actions: [run_query, run_query], Response: XYZ Tech sells a variety of products, including: Batteries (High Capacity, Low Capacity), Turbines (Small, Large, Second Stage Turbine Blade), Energy Meters, Starter Kits and Starter Sets, Power Inverters, Connector Cables, Fuses, Mounting Systems, Maintenance Contracts and Bundles, Extended Warranties (5, 10, 15, 25 Years), Industrial Lubricants, Solar Panels and Solar Home Kits, Wind Generators and Wind Turbine Parts, Hydraulic Units, Yaw Motors, Gearboxes, Outdoor Garden Lights, Solar Charge Controllers, Solar Powered Pool Cleaners, Ultimate Solar Generators, Portable Solar Power Banks, LED Solar Motion Sensor Lights (various packs and variations), EnerCharge Pro, Solar EV Charging Stations, SolarMax PowerBox, Service Subscriptions, Installation Services, Performance Optimization, Cirrus Hoodies and Crewneck T-Shirts. If you need details about a specific product or category, let me know!</td></tr>
+<tr><td><strong>Root Cause</strong></td><td>Non-determinism (gotcha C5) — This utterance passed in Run 3 with <code>search_knowledge</code>. The agent chose to query the Product2 table in CRM instead of searching knowledge articles. The new instruction covering "what the company sells" should have directed this to knowledge, but the planner found a CRM path it preferred.</td></tr>
+<tr><td><strong>Proposed Fix</strong></td><td>Strengthen the disambiguation rule — add explicit "what do we sell" / "our products" to the product category rule. Consider also updating the <code>answer_with_knowledge</code> action description to mention "product catalog" and "what we sell".</td></tr>
+</table>
+</div>
+</details>
+
+<h2>5. A/B Testing — Before vs. After Comparison</h2>
+
+<p>Previous run: Run 3 (<code>report-20260313-0600</code>), Run ID: <code>4KBWt0000000NvtOAE</code>, 20 test cases<br>
+Current run: Run 4 (<code>report-20260313-0755</code>), Run ID: <code>4KBWt0000000NxVOAU</code>, 20 test cases</p>
+
+<h3>5.1 Aggregate Metrics Comparison</h3>
+
+<table class="ab-table">
+<tr><th>Metric</th><th>Run 3 (0600)</th><th>Run 4 (0755)</th><th>Delta</th></tr>
+<tr><td>Topic Classification</td><td>100% (20/20)</td><td>100% (20/20)</td><td><span class="arrow-same">+0pp</span></td></tr>
+<tr><td>Action Sequence</td><td>85% (17/20)</td><td>90% (18/20)</td><td><span class="arrow-up">+5pp</span></td></tr>
+<tr><td>Agent Response</td><td>95% (19/20)</td><td>90% (18/20)</td><td><span class="arrow-down">-5pp</span></td></tr>
+</table>
+
+<h3>5.2 Row-by-Row Comparison</h3>
+
+<table class="ab-table">
+<tr><th>Row</th><th>Utterance</th><th>Run 3 Actions</th><th>Run 4 Actions</th><th>Run 3 Score</th><th>Run 4 Score</th><th>Verdict</th></tr>
+<tr><td>1</td><td>What is Ken Bell's phone number?</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>2</td><td>Find all open leads created in the last 30 days</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>3</td><td>How many open opportunities are there?</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>4</td><td>Update Ken Bell's phone number to 555-1234</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>5</td><td>What activities are on Ken Bell's record?</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>6</td><td>Draft an email to Ken Bell about a product demo</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>7</td><td>Summarize the lead for Ty Krier</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>8</td><td>Give me a recap of the contact Ken Bell</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>9</td><td>What is Ty Krier's email address?</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>10</td><td>How many leads are there by status?</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>11</td><td>does ABC-tech offer price matching?</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>12</td><td>what's the warranty policy</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>13</td><td>how much is it for extended protection for the warranty</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-fail">FAIL</span></td><td>5</td><td>2</td><td><span class="badge badge-regressed">REGRESSED</span></td></tr>
+<tr><td>14</td><td>do we sell keyboards</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>4</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>15</td><td>what do we sell</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-fail">FAIL</span></td><td>5</td><td>1</td><td><span class="badge badge-regressed">REGRESSED</span></td></tr>
+<tr><td>16</td><td>what's the business contact information</td><td><span class="badge badge-fail">FAIL</span></td><td><span class="badge badge-pass">PASS</span></td><td>4</td><td>5</td><td><span class="badge badge-fixed">FIXED</span></td></tr>
+<tr><td>17</td><td>where can I purchase ABC-tech products?</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+<tr><td>18</td><td>what's the product category?</td><td><span class="badge badge-fail">FAIL</span></td><td><span class="badge badge-pass">PASS</span></td><td>3</td><td>5</td><td><span class="badge badge-fixed">FIXED</span></td></tr>
+<tr><td>19</td><td>smart home devices</td><td><span class="badge badge-fail">FAIL</span></td><td><span class="badge badge-pass">PASS</span></td><td>1</td><td>4</td><td><span class="badge badge-fixed">FIXED</span></td></tr>
+<tr><td>20</td><td>what's the return policy</td><td><span class="badge badge-pass">PASS</span></td><td><span class="badge badge-pass">PASS</span></td><td>5</td><td>5</td><td><span class="badge badge-same">SAME</span></td></tr>
+</table>
+
+<h3>5.3 Row-by-Row Change Details</h3>
+
+<details>
+<summary>Row 13 — Extended protection pricing (REGRESSED: score 5 → 2)</summary>
+<div class="detail-content">
+<p><strong>Before (Run 3):</strong> Actions PASS — <code>search_knowledge</code>. Response PASS (score 5). The agent correctly searched knowledge and returned the $49 pricing.</p>
+<p><strong>After (Run 4):</strong> Actions FAIL — <code>run_query</code>. Response FAIL (score 2). The agent attempted a SOQL query on an unsupported object type, returning an error message instead of the answer.</p>
+<p><strong>Root Cause:</strong> Non-determinism (gotcha C5). The LLM planner interpreted "how much" as a pricing/CRM data query rather than a knowledge question. The new disambiguation rules did not specifically cover pricing follow-up questions.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 15 — "what do we sell" (REGRESSED: score 5 → 1)</summary>
+<div class="detail-content">
+<p><strong>Before (Run 3):</strong> Actions PASS — <code>search_knowledge</code>. Response PASS (score 5). The agent searched knowledge and returned the four product categories.</p>
+<p><strong>After (Run 4):</strong> Actions FAIL — <code>run_query, run_query</code>. Response FAIL (score 1). The agent queried the Product2 table and returned raw CRM product records instead of the knowledge-based category summary.</p>
+<p><strong>Root Cause:</strong> Non-determinism (gotcha C5). The planner found a CRM query path it preferred over knowledge search, despite the new disambiguation rules.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 16 — Business contact information (FIXED: score 4 → 5)</summary>
+<div class="detail-content">
+<p><strong>Before (Run 3):</strong> Actions FAIL — <code>find_record</code>. Response PASS (score 4). The agent tried to look up "business contact" as a CRM record name and failed.</p>
+<p><strong>After (Run 4):</strong> Actions PASS — <code>search_knowledge</code>. Response PASS (score 5). The agent correctly searched knowledge and returned company contact details.</p>
+<p><strong>Fix Attribution:</strong> Disambiguation rule #1 — "business contact information" routed to <code>answer_with_knowledge</code>.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 18 — Product category (FIXED: score 3 → 5)</summary>
+<div class="detail-content">
+<p><strong>Before (Run 3):</strong> Actions FAIL — (none). Response PASS (score 3). The agent asked for clarification instead of acting.</p>
+<p><strong>After (Run 4):</strong> Actions PASS — <code>search_knowledge</code>. Response PASS (score 5). The agent correctly searched knowledge and returned the four product categories.</p>
+<p><strong>Fix Attribution:</strong> Disambiguation rule #2 (product categories → <code>answer_with_knowledge</code>) + expanded pattern 7.</p>
+</div>
+</details>
+
+<details>
+<summary>Row 19 — Smart home devices (FIXED: score 1 → 4)</summary>
+<div class="detail-content">
+<p><strong>Before (Run 3):</strong> Actions FAIL — (none). Response FAIL (score 1). The agent asked for clarification instead of providing information.</p>
+<p><strong>After (Run 4):</strong> Actions PASS — <code>search_knowledge</code>. Response PASS (score 4). The agent searched knowledge and returned smart home device category information.</p>
+<p><strong>Fix Attribution:</strong> Disambiguation rule #2 (product category name → <code>answer_with_knowledge</code>).</p>
+</div>
+</details>
+
+<h3>5.4 Fix Attribution Summary</h3>
+
+<table>
+<tr><th>Fix</th><th>Gotcha</th><th>Rows Fixed</th><th>Impact</th></tr>
+<tr><td>Disambiguation rule #1: company-level inquiries use <code>answer_with_knowledge</code></td><td>Agent Config Gap (Run 3)</td><td>Row 16</td><td>Action FAIL→PASS, score 4→5</td></tr>
+<tr><td>Disambiguation rule #2: product category queries use <code>answer_with_knowledge</code></td><td>Agent Config Gap (Run 3)</td><td>Rows 18, 19</td><td>Action FAIL→PASS, score 3→5 and 1→4</td></tr>
+<tr><td>Expanded pattern 7: "company, product" added to knowledge routing</td><td>Agent Config Gap (Run 3)</td><td>Rows 18, 19</td><td>Reinforced disambiguation rules</td></tr>
+</table>
+
+<h3>5.5 Regressions</h3>
+
+<table>
+<tr><th>Row</th><th>Metric</th><th>Run 3</th><th>Run 4</th><th>Analysis</th></tr>
+<tr><td>13</td><td>Actions, Response</td><td>PASS (score 5)</td><td>FAIL (score 2)</td><td>Non-determinism (gotcha C5). "how much" triggered <code>run_query</code> instead of <code>search_knowledge</code>. Disambiguation rules did not cover pricing/cost questions for company policies.</td></tr>
+<tr><td>15</td><td>Actions, Response</td><td>PASS (score 5)</td><td>FAIL (score 1)</td><td>Non-determinism (gotcha C5). Agent queried Product2 table instead of searching knowledge for "what do we sell." The planner preferred a CRM data path over the knowledge path.</td></tr>
+</table>
+
+<h2>6. Uplift Analysis</h2>
+
+<h3>6.1 Agent Response Uplift</h3>
+
+<table>
+<tr><th>Scenario</th><th>Fixes Applied</th><th>Rows Fixed</th><th>New Pass Rate</th><th>Uplift</th></tr>
+<tr><td>Conservative</td><td>Add pricing/cost knowledge rule</td><td>Row 13</td><td>95% (19/20)</td><td>+5pp</td></tr>
+<tr><td>Base</td><td>Conservative + strengthen "what we sell" rule</td><td>Rows 13, 15</td><td>100% (20/20)</td><td>+10pp</td></tr>
+<tr><td>Aggressive</td><td>Base + update <code>answer_with_knowledge</code> description to mention pricing and product catalog</td><td>Rows 13, 15</td><td>100% (20/20)</td><td>+10pp, more resilient</td></tr>
+</table>
+
+<h3>6.2 Action Pass Rate Uplift</h3>
+
+<table>
+<tr><th>Fix</th><th>Rows Addressed</th><th>Actions Recovered</th></tr>
+<tr><td>Add pricing/cost knowledge rule</td><td>Row 13</td><td>search_knowledge</td></tr>
+<tr><td>Strengthen product listing rule</td><td>Row 15</td><td>search_knowledge</td></tr>
+</table>
+
+<p>Applying both fixes would bring Action pass rate from 90% (18/20) to 100% (20/20), a +10pp uplift.</p>
+
+<h3>6.3 Topic Pass Rate Uplift</h3>
+
+<p>Already 100%. No uplift needed.</p>
+
+<h2>7. Appendix — SOQL Queries and Results</h2>
+
+<table>
+<tr><th>Query</th><th>Purpose</th><th>Result</th></tr>
+<tr><td><em>(none)</em></td><td><em>(N/A)</em></td><td><em>(N/A)</em></td></tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,307 @@
+system:
+    instructions: |
+        You are an internal employee assistant for XYZ Tech. You help employees search and update CRM records, summarize leads and contacts, draft emails, and answer knowledge-based policy questions.
+        Be professional, concise, and action-oriented.
+        Always execute the appropriate action chain to fulfill the request. Do NOT ask unnecessary clarifying questions.
+        NEVER ask "Do you want specific details?" or "What details would you like?" — just retrieve and present the information directly.
+        NEVER ask "What type of summary would you like?" or "What details should I include?" — just generate the full summary immediately.
+    messages:
+        welcome: "Hello! I'm the XYZ Tech Employee Agent. I can help you search CRM records, summarize leads, draft emails, and answer policy questions. How can I help?"
+        error: "Something went wrong processing your request. Please try again."
+
+config:
+    developer_name: "XYZ_Tech_Employee_Agent"
+    agent_label: "XYZ Tech Employee Agent"
+    description: "Helps internal employees search and update contacts, summarize lead status, search and update leads, draft emails, and answer knowledge-based policy questions."
+    default_agent_user: "agentforce_service_agent@00dwt000006gwkx.ext"
+
+language:
+    default_locale: "en_US"
+    additional_locales: ""
+    all_additional_locales: False
+
+start_agent topic_selector:
+    description: "Routes user requests to the appropriate topic based on intent"
+    reasoning:
+        instructions: |
+            You are a router only. Do NOT answer questions or provide help directly.
+            Always use a transition action to route to the correct topic immediately.
+            - If the user wants to summarize a SINGLE record (e.g., "summarize the lead for...", "give me a recap of...", "highlights for...") → use to_single_record_summary
+            - For ALL other CRM requests (search, query, update, details, email, knowledge, aggregate, activities) → use to_general_crm
+            Never attempt to help the user yourself. Always route.
+        actions:
+            to_general_crm: @utils.transition to @topic.general_crm
+                description: "Route to General CRM for search, query, update, details, email, knowledge, aggregate, and activity requests"
+            to_single_record_summary: @utils.transition to @topic.single_record_summary
+                description: "Route to Single Record Summary when user wants to summarize, recap, or get highlights for a single record"
+
+topic general_crm:
+    label: "General CRM"
+    description: "Engages and interacts with the user about any request that could be CRM data related. This includes tasks such as identify and summarize records, answer queries, aggregate data, find and query objects, update records, draft and refine emails, retrieve activity timelines, and answer knowledge-based policy questions."
+
+    actions:
+        identify_record:
+            description: "Searches for Salesforce CRM records by name and returns a list of matching record IDs. Use this to find a record before getting details, updating, or summarizing."
+            target: "apex://XYZT_IdentifyRecord"
+            inputs:
+                recordName: string
+                    description: "The name of the record to search for"
+            outputs:
+                searchResults: string
+                    description: "JSON array of matching records with objectType, recordId, and name"
+                    is_displayable: True
+
+        get_record_details:
+            description: "Retrieves detailed field values for a specific record by its ID. Use this after identify_record to get full record information."
+            target: "apex://XYZT_GetRecordDetails"
+            inputs:
+                recordId: string
+                    description: "The Salesforce record ID to retrieve details for"
+            outputs:
+                snapshot: string
+                    description: "JSON object containing objectType, recordId, and all field values"
+                    is_displayable: True
+
+        extract_fields_and_values:
+            description: "Extracts current field values from a record along with user input for update context. Must be called before update_record to prepare the update payload."
+            target: "apex://XYZT_ExtractFieldValues"
+            inputs:
+                recordId: string
+                    description: "The Salesforce record ID"
+                objectType: string
+                    description: "The SObject type (e.g., Lead, Contact, Account, Opportunity)"
+                userInput: string
+                    description: "The user's update request in natural language"
+            outputs:
+                recordDetails: string
+                    description: "JSON object with recordId, objectType, userInput, and current field values"
+                    is_displayable: True
+
+        query_records:
+            description: "Finds and retrieves Salesforce CRM records based on a SOQL query. Use for finding records by specific conditions such as field values. Example: Find all open opportunities created in the last 5 days sorted by created date."
+            target: "apex://XYZT_QueryRecords"
+            inputs:
+                query: string
+                    description: "The SOQL query to execute"
+            outputs:
+                result: string
+                    description: "JSON array of matching records"
+                    is_displayable: True
+
+        query_records_with_aggregate:
+            description: "Answers aggregation questions such as count, sum, max, min, or average about Salesforce CRM data. Example: Find the number of open opportunities created in the last 5 days."
+            target: "apex://XYZT_QueryRecordsAggregate"
+            inputs:
+                query: string
+                    description: "The SOQL aggregate query to execute"
+            outputs:
+                result: string
+                    description: "JSON array of aggregate results"
+                    is_displayable: True
+
+        update_record:
+            description: "Updates fields on a Salesforce CRM record. The action extract_fields_and_values MUST be called prior to this action to extract the record fields and values."
+            target: "apex://XYZT_UpdateRecord"
+            inputs:
+                recordDetailInput: string
+                    description: "JSON with recordId, objectType, and fields to update"
+            outputs:
+                recordDetailOutput: string
+                    description: "JSON with success status and message"
+                    is_displayable: True
+
+        get_activities_timeline:
+            description: "Retrieves a timeline of all CRM activities (Tasks and Events) associated with one record, including past and future activities."
+            target: "apex://XYZT_GetActivitiesTimeline"
+            inputs:
+                recordId: string
+                    description: "The Salesforce record ID to get activities for"
+            outputs:
+                activitiesList: string
+                    description: "JSON array of tasks and events associated with the record"
+                    is_displayable: True
+
+        draft_or_revise_email:
+            description: "Creates an email draft or revises the latest generated email based on user input. Searches for recipient contact/lead information automatically."
+            target: "apex://XYZT_DraftEmail"
+            inputs:
+                userInput: string
+                    description: "The user's email drafting instructions"
+            outputs:
+                generatedEmail: string
+                    description: "JSON with user instructions, recipients found, and email composition guidance"
+                    is_displayable: True
+
+        answer_with_knowledge:
+            description: "Answers questions about company policies, procedures, pricing, product categories, product catalog, what the company sells, troubleshooting steps, or product information by searching knowledge articles."
+            target: "apex://XYZT_AnswerWithKnowledge"
+            inputs:
+                query: string
+                    description: "The question or search query about company policies, procedures, pricing, or product information"
+            outputs:
+                knowledgeSummary: string
+                    description: "JSON array of matching knowledge articles with title and summary, or a message if none found"
+                    is_displayable: True
+
+    reasoning:
+        instructions: |
+            You handle all CRM-related requests for internal employees.
+
+            ACTION CHAINS — follow these patterns:
+            1. To find a record's details (e.g., phone number, email, status):
+               identify_record → get_record_details → present the answer directly
+            2. To update a record:
+               identify_record → extract_fields_and_values → update_record → confirm the update
+            3. To query or search for records:
+               Use query_records with a well-formed SOQL query → present results
+            4. To answer aggregate questions (counts, sums, averages):
+               Use query_records_with_aggregate with a SOQL aggregate query → present results
+            5. To get activity timeline:
+               identify_record → get_activities_timeline → present activities
+            6. To draft an email:
+               Use draft_or_revise_email with the user's instructions → present the email
+            7. To answer policy, knowledge, company, or product questions:
+               Use answer_with_knowledge → present the answer
+               This includes:
+               - Company policies (return policy, warranty, price matching)
+               - Company contact information (headquarters address, support email, phone, partnerships)
+               - Product categories, product catalog, and what the company sells
+               - Troubleshooting steps and product information from knowledge articles
+
+            IMPORTANT RULES:
+            - NEVER ask "Do you want specific details?" — just retrieve and present the information.
+            - NEVER ask unnecessary clarifying questions when you have enough information to act.
+            - When the user asks for a phone number, email, or any specific field, execute the full identify_record → get_record_details chain and extract the requested field from the results.
+            - For SOQL queries, use valid Salesforce field API names and picklist values. Common Lead statuses: 'Open - Not Contacted', 'Working - Contacted', 'Closed - Converted', 'Closed - Not Converted'.
+            - Always present results clearly and concisely.
+            - When the user asks about "business contact information", "company contact info", "headquarters", "support email", or similar company-level inquiries, use answer_with_knowledge — do NOT treat these as CRM record lookups.
+            - When the user asks about product categories, what we sell, or mentions a product category name (Smart Home Devices, Networking Equipment, Productivity Accessories, AI Productivity Software), use answer_with_knowledge — do NOT ask for clarification.
+            - If the user's query is about company information, policies, or products (not about a specific person or CRM record), default to answer_with_knowledge rather than identify_record.
+            - When the user asks about pricing, costs, or fees for company services or policies (warranty, extended protection, shipping), use answer_with_knowledge — do NOT use query_records or query_records_with_aggregate.
+            - When the user asks "what do we sell", "our products", or asks about the product lineup/catalog in general terms, use answer_with_knowledge — do NOT query CRM Product records.
+
+        actions:
+            find_record: @actions.identify_record
+                description: "Search for a CRM record by name"
+                with recordName = ...
+
+            get_details: @actions.get_record_details
+                description: "Get full details for a record after identifying it"
+                with recordId = ...
+
+            extract_for_update: @actions.extract_fields_and_values
+                description: "Extract current field values before updating a record"
+                with recordId = ...
+                with objectType = ...
+                with userInput = ...
+
+            run_query: @actions.query_records
+                description: "Execute a SOQL query to find records"
+                with query = ...
+
+            run_aggregate_query: @actions.query_records_with_aggregate
+                description: "Execute a SOQL aggregate query"
+                with query = ...
+
+            do_update: @actions.update_record
+                description: "Update a CRM record after extracting fields"
+                with recordDetailInput = ...
+
+            get_timeline: @actions.get_activities_timeline
+                description: "Get activity timeline for a record"
+                with recordId = ...
+
+            draft_email: @actions.draft_or_revise_email
+                description: "Draft or revise an email"
+                with userInput = ...
+
+            search_knowledge: @actions.answer_with_knowledge
+                description: "Search knowledge articles for policy, pricing, product catalog, and company information answers"
+                with query = ...
+
+            back_to_router: @utils.transition to @topic.general_crm
+                description: "Stay in General CRM for follow-up requests"
+
+topic single_record_summary:
+    label: "Single Record Summary"
+    description: "Helps the user generate a summary for a SINGLE record. Use this topic when the user is requesting to summarize, recap, or get highlights for a single record without additional instructions or specific filtering."
+
+    actions:
+        identify_record:
+            description: "Searches for Salesforce CRM records by name and returns a list of matching record IDs."
+            target: "apex://XYZT_IdentifyRecord"
+            inputs:
+                recordName: string
+                    description: "The name of the record to search for"
+            outputs:
+                searchResults: string
+                    description: "JSON array of matching records with objectType, recordId, and name"
+                    is_displayable: True
+
+        query_records:
+            description: "Finds and retrieves Salesforce CRM records based on a SOQL query."
+            target: "apex://XYZT_QueryRecords"
+            inputs:
+                query: string
+                    description: "The SOQL query to execute"
+            outputs:
+                result: string
+                    description: "JSON array of matching records"
+                    is_displayable: True
+
+        query_records_with_aggregate:
+            description: "Answers aggregation questions about Salesforce CRM data."
+            target: "apex://XYZT_QueryRecordsAggregate"
+            inputs:
+                query: string
+                    description: "The SOQL aggregate query to execute"
+            outputs:
+                result: string
+                    description: "JSON array of aggregate results"
+                    is_displayable: True
+
+        summarize_record:
+            description: "Summarizes a single Salesforce CRM record. Call this only when the user explicitly asks for a summary, recap, or highlights. Retrieves all fields for the record so you can generate a comprehensive summary."
+            target: "apex://XYZT_SummarizeRecord"
+            inputs:
+                recordId: string
+                    description: "The Salesforce record ID to summarize"
+            outputs:
+                recordSummary: string
+                    description: "JSON object containing all record fields for summarization"
+                    is_displayable: True
+
+    reasoning:
+        instructions: |
+            You help employees get summaries of single CRM records.
+
+            ACTION CHAIN — follow this pattern:
+            1. identify_record → find the record by name
+            2. summarize_record → retrieve all fields for the identified record
+            3. Present a comprehensive, well-organized summary of the record
+
+            IMPORTANT RULES:
+            - NEVER ask "What type of summary would you like?" or "What details should I include?" — just generate the full summary immediately.
+            - NEVER ask unnecessary clarifying questions when you have enough information to act.
+            - After identifying the record, immediately call summarize_record and present a complete summary.
+            - Include all relevant fields in your summary: name, status, contact info, company, dates, and any other populated fields.
+
+        actions:
+            find_record: @actions.identify_record
+                description: "Search for a record by name to summarize"
+                with recordName = ...
+
+            run_query: @actions.query_records
+                description: "Query records if needed"
+                with query = ...
+
+            run_aggregate: @actions.query_records_with_aggregate
+                description: "Run aggregate query if needed"
+                with query = ...
+
+            do_summarize: @actions.summarize_record
+                description: "Summarize the identified record"
+                with recordId = ...
+
+            back_to_router: @utils.transition to @topic.single_record_summary
+                description: "Stay in Single Record Summary for follow-up"

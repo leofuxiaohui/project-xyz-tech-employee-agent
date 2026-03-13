@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Helps internal employees search and update contacts, summarize lead status, search and update leads, draft emails, and answer knowledge-based policy questions.</description>
+    <localTopicLinks>
+        <genAiPluginName>general_crm_16jWt000000Rgkj</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>single_record_summary_16jWt000000Rgkj</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>topic_selector_16jWt000000Rgkj</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>general_crm_16jWt000000Rgkj</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Engages and interacts with the user about any request that could be CRM data related. This includes tasks such as identify and summarize records, answer queries, aggregate data, find and query objects, update records, draft and refine emails, retrieve activity timelines, and answer knowledge-based policy questions.</description>
+        <developerName>general_crm_16jWt000000Rgkj</developerName>
+        <genAiPluginInstructions>
+            <description>You are an internal employee assistant for XYZ Tech. You help employees search and update CRM records, summarize leads and contacts, draft emails, and answer knowledge-based policy questions.
+Be professional, concise, and action-oriented.
+Always execute the appropriate action chain to fulfill the request. Do NOT ask unnecessary clarifying questions.
+NEVER ask &quot;Do you want specific details?&quot; or &quot;What details would you like?&quot; — just retrieve and present the information directly.
+NEVER ask &quot;What type of summary would you like?&quot; or &quot;What details should I include?&quot; — just generate the full summary immediately.</description>
+            <developerName>instruction0_179Wt000000CzFp</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Wt000000CzFp</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>answer_with_knowledge_179Wt000000CzFp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>draft_or_revise_email_179Wt000000CzFp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>query_records_179Wt000000CzFp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>get_record_details_179Wt000000CzFp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>identify_record_179Wt000000CzFp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>update_record_179Wt000000CzFp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>get_activities_timeline_179Wt000000CzFp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>extract_fields_and_values_179Wt000000CzFp</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>query_records_with_aggregate_179Wt000000CzFp</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>answer_with_knowledge_179Wt000000CzFp</fullName>
+            <description>Answers questions about company policies, procedures, pricing, product categories, product catalog, what the company sells, troubleshooting steps, or product information by searching knowledge articles.</description>
+            <developerName>answer_with_knowledge_179Wt000000CzFp</developerName>
+            <invocationTarget>XYZT_AnswerWithKnowledge</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>answer_with_knowledge</localDeveloperName>
+            <masterLabel>Answer With Knowledge</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>update_record_179Wt000000CzFp</fullName>
+            <description>Updates fields on a Salesforce CRM record. The action extract_fields_and_values MUST be called prior to this action to extract the record fields and values.</description>
+            <developerName>update_record_179Wt000000CzFp</developerName>
+            <invocationTarget>XYZT_UpdateRecord</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>update_record</localDeveloperName>
+            <masterLabel>Update Record</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>query_records_with_aggregate_179Wt000000CzFp</fullName>
+            <description>Answers aggregation questions such as count, sum, max, min, or average about Salesforce CRM data. Example: Find the number of open opportunities created in the last 5 days.</description>
+            <developerName>query_records_with_aggregate_179Wt000000CzFp</developerName>
+            <invocationTarget>XYZT_QueryRecordsAggregate</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>query_records_with_aggregate</localDeveloperName>
+            <masterLabel>Query Records With Aggregate</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>draft_or_revise_email_179Wt000000CzFp</fullName>
+            <description>Creates an email draft or revises the latest generated email based on user input. Searches for recipient contact/lead information automatically.</description>
+            <developerName>draft_or_revise_email_179Wt000000CzFp</developerName>
+            <invocationTarget>XYZT_DraftEmail</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>draft_or_revise_email</localDeveloperName>
+            <masterLabel>Draft Or Revise Email</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>get_activities_timeline_179Wt000000CzFp</fullName>
+            <description>Retrieves a timeline of all CRM activities (Tasks and Events) associated with one record, including past and future activities.</description>
+            <developerName>get_activities_timeline_179Wt000000CzFp</developerName>
+            <invocationTarget>XYZT_GetActivitiesTimeline</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>get_activities_timeline</localDeveloperName>
+            <masterLabel>Get Activities Timeline</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>extract_fields_and_values_179Wt000000CzFp</fullName>
+            <description>Extracts current field values from a record along with user input for update context. Must be called before update_record to prepare the update payload.</description>
+            <developerName>extract_fields_and_values_179Wt000000CzFp</developerName>
+            <invocationTarget>XYZT_ExtractFieldValues</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>extract_fields_and_values</localDeveloperName>
+            <masterLabel>Extract Fields And Values</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>get_record_details_179Wt000000CzFp</fullName>
+            <description>Retrieves detailed field values for a specific record by its ID. Use this after identify_record to get full record information.</description>
+            <developerName>get_record_details_179Wt000000CzFp</developerName>
+            <invocationTarget>XYZT_GetRecordDetails</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>get_record_details</localDeveloperName>
+            <masterLabel>Get Record Details</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>query_records_179Wt000000CzFp</fullName>
+            <description>Finds and retrieves Salesforce CRM records based on a SOQL query. Use for finding records by specific conditions such as field values. Example: Find all open opportunities created in the last 5 days sorted by created date.</description>
+            <developerName>query_records_179Wt000000CzFp</developerName>
+            <invocationTarget>XYZT_QueryRecords</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>query_records</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>identify_record_179Wt000000CzFp</fullName>
+            <description>Searches for Salesforce CRM records by name and returns a list of matching record IDs. Use this to find a record before getting details, updating, or summarizing.</description>
+            <developerName>identify_record_179Wt000000CzFp</developerName>
+            <invocationTarget>XYZT_IdentifyRecord</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>identify_record</localDeveloperName>
+            <masterLabel>Identify Record</masterLabel>
+        </localActions>
+        <localDeveloperName>general_crm</localDeveloperName>
+        <masterLabel>General CRM</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>single_record_summary_16jWt000000Rgkj</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Helps the user generate a summary for a SINGLE record. Use this topic when the user is requesting to summarize, recap, or get highlights for a single record without additional instructions or specific filtering.</description>
+        <developerName>single_record_summary_16jWt000000Rgkj</developerName>
+        <genAiPluginInstructions>
+            <description>You are an internal employee assistant for XYZ Tech. You help employees search and update CRM records, summarize leads and contacts, draft emails, and answer knowledge-based policy questions.
+Be professional, concise, and action-oriented.
+Always execute the appropriate action chain to fulfill the request. Do NOT ask unnecessary clarifying questions.
+NEVER ask &quot;Do you want specific details?&quot; or &quot;What details would you like?&quot; — just retrieve and present the information directly.
+NEVER ask &quot;What type of summary would you like?&quot; or &quot;What details should I include?&quot; — just generate the full summary immediately.</description>
+            <developerName>instruction0_179Wt000000CzFr</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Wt000000CzFr</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>query_records_179Wt000000CzFr</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>summarize_record_179Wt000000CzFr</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>query_records_with_aggregate_179Wt000000CzFr</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>identify_record_179Wt000000CzFr</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>identify_record_179Wt000000CzFr</fullName>
+            <description>Searches for Salesforce CRM records by name and returns a list of matching record IDs.</description>
+            <developerName>identify_record_179Wt000000CzFr</developerName>
+            <invocationTarget>XYZT_IdentifyRecord</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>identify_record</localDeveloperName>
+            <masterLabel>Identify Record</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>query_records_179Wt000000CzFr</fullName>
+            <description>Finds and retrieves Salesforce CRM records based on a SOQL query.</description>
+            <developerName>query_records_179Wt000000CzFr</developerName>
+            <invocationTarget>XYZT_QueryRecords</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>query_records</localDeveloperName>
+            <masterLabel>Query Records</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>summarize_record_179Wt000000CzFr</fullName>
+            <description>Summarizes a single Salesforce CRM record. Call this only when the user explicitly asks for a summary, recap, or highlights. Retrieves all fields for the record so you can generate a comprehensive summary.</description>
+            <developerName>summarize_record_179Wt000000CzFr</developerName>
+            <invocationTarget>XYZT_SummarizeRecord</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>summarize_record</localDeveloperName>
+            <masterLabel>Summarize Record</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>query_records_with_aggregate_179Wt000000CzFr</fullName>
+            <description>Answers aggregation questions about Salesforce CRM data.</description>
+            <developerName>query_records_with_aggregate_179Wt000000CzFr</developerName>
+            <invocationTarget>XYZT_QueryRecordsAggregate</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>query_records_with_aggregate</localDeveloperName>
+            <masterLabel>Query Records With Aggregate</masterLabel>
+        </localActions>
+        <localDeveloperName>single_record_summary</localDeveloperName>
+        <masterLabel>Single Record Summary</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>topic_selector_16jWt000000Rgkj</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Routes user requests to the appropriate topic based on intent</description>
+        <developerName>topic_selector_16jWt000000Rgkj</developerName>
+        <genAiPluginInstructions>
+            <description>You are an internal employee assistant for XYZ Tech. You help employees search and update CRM records, summarize leads and contacts, draft emails, and answer knowledge-based policy questions.
+Be professional, concise, and action-oriented.
+Always execute the appropriate action chain to fulfill the request. Do NOT ask unnecessary clarifying questions.
+NEVER ask &quot;Do you want specific details?&quot; or &quot;What details would you like?&quot; — just retrieve and present the information directly.
+NEVER ask &quot;What type of summary would you like?&quot; or &quot;What details should I include?&quot; — just generate the full summary immediately.</description>
+            <developerName>instruction0_179Wt000000CzFq</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Wt000000CzFq</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>topic_selector</localDeveloperName>
+        <masterLabel>Topic Selector</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>XYZ Tech Employee Agent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

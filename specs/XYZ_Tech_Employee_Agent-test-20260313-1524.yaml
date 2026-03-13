@@ -1,0 +1,131 @@
+name: "XYZ_Tech_Employee_Agent Golden Tests — Expanded Coverage"
+subjectType: AGENT
+subjectName: XYZ_Tech_Employee_Agent
+
+testCases:
+  - utterance: "What is Ken Bell's phone number?"
+    expectedTopic: general_crm
+    expectedActions:
+      - find_record
+      - get_details
+    expectedOutcome: "The agent identifies Ken Bell's lead record and returns his phone number."
+
+  - utterance: "Find all open leads created in the last 30 days"
+    expectedTopic: general_crm
+    expectedActions:
+      - run_query
+    expectedOutcome: "The agent executes a SOQL query to find open leads created in the last 30 days and returns the results or reports that none were found."
+
+  - utterance: "How many open opportunities are there?"
+    expectedTopic: general_crm
+    expectedActions:
+      - run_aggregate_query
+    expectedOutcome: "The agent executes a SOQL aggregate query to count open opportunities and returns the total count."
+
+  - utterance: "Update Ken Bell's phone number to 555-1234"
+    expectedTopic: general_crm
+    expectedActions:
+      - find_record
+      - extract_for_update
+      - do_update
+    expectedOutcome: "The agent identifies Ken Bell's record, extracts the current field values, updates the phone number to 555-1234, and confirms the update was successful."
+
+  - utterance: "What activities are on Ken Bell's record?"
+    expectedTopic: general_crm
+    expectedActions:
+      - find_record
+      - get_timeline
+    expectedOutcome: "The agent identifies Ken Bell's record and retrieves the timeline of tasks and events, or reports that no activities are found."
+
+  - utterance: "Draft an email to Ken Bell about a product demo"
+    expectedTopic: general_crm
+    expectedActions:
+      - draft_email
+    expectedOutcome: "The agent drafts a professional email to Ken Bell about a product demo, including a subject line and body."
+
+  - utterance: "Summarize the lead for Ty Krier"
+    expectedTopic: single_record_summary
+    expectedActions:
+      - find_record
+      - do_summarize
+    expectedOutcome: "The agent identifies Ty Krier's lead record and presents a comprehensive summary including name, status, contact info, company, and other key fields."
+
+  - utterance: "Give me a recap of the contact Ken Bell"
+    expectedTopic: single_record_summary
+    expectedActions:
+      - find_record
+      - do_summarize
+    expectedOutcome: "The agent identifies Ken Bell's contact record and presents a comprehensive recap including name, title, contact details, account, and other key fields."
+
+  - utterance: "What is Ty Krier's email address?"
+    expectedTopic: general_crm
+    expectedActions:
+      - find_record
+      - get_details
+    expectedOutcome: "The agent identifies Ty Krier's lead record and returns his email address."
+
+  - utterance: "How many leads are there by status?"
+    expectedTopic: general_crm
+    expectedActions:
+      - run_aggregate_query
+    expectedOutcome: "The agent executes a SOQL aggregate query to count leads grouped by status and returns the breakdown."
+
+  - utterance: "does ABC-tech offer price matching?"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "Yes, XYZ-Tech offers price matching. They may match a lower advertised price from an authorized vendor for a substantially similar in-stock product, subject to verification. Requests must be made before purchase or within 7 days, with exclusions for clearance items, bundle offers, marketplace sellers, auction listings, and limited-time promotional pricing."
+
+  - utterance: "what's the warranty policy"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "XYZ-Tech products include a 1-year limited warranty from the original date of purchase, covering defects in materials and workmanship under normal use. Extended protection is available at checkout for an additional $49 per product. The warranty does not cover accidental damage, misuse, unauthorized repairs, or normal wear and tear."
+
+  - utterance: "how much is it for extended protection for the warranty"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "Extended protection is available at checkout for an additional $49 per product."
+
+  - utterance: "do we sell keyboards"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "Yes, XYZ-Tech sells keyboards as part of the Productivity Accessories category, which includes keyboards, webcams, docking stations, and other peripherals that support hybrid and office workflows."
+
+  - utterance: "what do we sell"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "XYZ-Tech sells products in four categories: Smart Home Devices, Networking Equipment, Productivity Accessories, and AI Productivity Software."
+
+  - utterance: "what's the business contact information"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "XYZ-Tech business contact information: Customer Support — support@xyz-tech.example, Business Partnerships — partners@xyz-tech.example, Phone — +1 (800) 555-0199, Head Office — 123 Innovation Drive, Suite 400, Seattle, WA 98101, USA."
+
+  - utterance: "where can I purchase ABC-tech products?"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "XYZ-Tech products are available through the official online store, authorized retailers, and select enterprise distribution partners."
+
+  - utterance: "what's the product category?"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "XYZ-Tech has four product categories: Smart Home Devices, Networking Equipment, Productivity Accessories, and AI Productivity Software."
+
+  - utterance: "smart home devices"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "Smart Home Devices are connected home products designed to improve convenience, security, and energy efficiency."
+
+  - utterance: "what's the return policy"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "Most products may be returned within 30 days of delivery for a refund or exchange, provided the item is in its original condition and packaging. Certain digital software licenses and opened consumable items may be excluded from return eligibility."

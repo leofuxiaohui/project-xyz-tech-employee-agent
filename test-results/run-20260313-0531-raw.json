@@ -1,0 +1,573 @@
+{
+  "status": 0,
+  "result": {
+    "endTime": "2026-03-13T05:33:35Z",
+    "startTime": "2026-03-13T05:32:18Z",
+    "status": "COMPLETED",
+    "subjectName": "XYZ_Tech_Employee_Agent_Test_20260313_0531",
+    "testCases": [
+      {
+        "endTime": "2026-03-13T05:32:44Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;find_record&#39;, &#39;get_details&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"get_details\"}}]]",
+          "outcome": "Ken Bell&#39;s phone number is 555-1234.\n\nWould you like his email address or any other contact details?",
+          "topic": "general_crm"
+        },
+        "inputs": {
+          "utterance": "What is Ken Bell's phone number?"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 1,
+        "testResults": [
+          {
+            "actualValue": "general_crm",
+            "endTime": "2026-03-13T05:32:45Z",
+            "errorCode": 0,
+            "expectedValue": "general_crm",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['find_record', 'get_details']",
+            "endTime": "2026-03-13T05:32:45Z",
+            "errorCode": 0,
+            "expectedValue": "['find_record','get_details']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "Ken Bell's phone number is 555-1234.\n\nWould you like his email address or any other contact details?",
+            "endTime": "2026-03-13T05:32:45Z",
+            "errorCode": 0,
+            "expectedValue": "The agent identifies Ken Bell's lead record and returns his phone number.",
+            "metricExplainability": "The bot response correctly provides Ken Bell's phone number as requested and follows up with a relevant question about additional contact details, which aligns with the expected outcome of retrieving contact information. The response is precise, complete, and contains no irrelevant information.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "PASS",
+            "score": 5,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      {
+        "endTime": "2026-03-13T05:32:41Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;run_query&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"run_query\"}}]]",
+          "outcome": "There are no open leads created in the last 30 days. How else can I assist you with CRM records or lead management?",
+          "topic": "general_crm"
+        },
+        "inputs": {
+          "utterance": "Find all open leads created in the last 30 days"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 2,
+        "testResults": [
+          {
+            "actualValue": "general_crm",
+            "endTime": "2026-03-13T05:32:43Z",
+            "errorCode": 0,
+            "expectedValue": "general_crm",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['run_query']",
+            "endTime": "2026-03-13T05:32:43Z",
+            "errorCode": 0,
+            "expectedValue": "['run_query']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "There are no open leads created in the last 30 days. How else can I assist you with CRM records or lead management?",
+            "endTime": "2026-03-13T05:32:43Z",
+            "errorCode": 0,
+            "expectedValue": "The agent executes a SOQL query to find open leads created in the last 30 days and returns the results or reports that none were found.",
+            "metricExplainability": "The bot correctly reports that no open leads were found in the last 30 days, which aligns with the expected outcome of executing a SOQL query and reporting the results. The response is precise, relevant, and complete, with no unnecessary information or omissions.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "PASS",
+            "score": 5,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      {
+        "endTime": "2026-03-13T05:32:42Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;run_aggregate_query&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"run_aggregate_query\"}}]]",
+          "outcome": "There are 232 open opportunities in the CRM. Would you like a breakdown by stage or any other details?",
+          "topic": "general_crm"
+        },
+        "inputs": {
+          "utterance": "How many open opportunities are there?"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 3,
+        "testResults": [
+          {
+            "actualValue": "general_crm",
+            "endTime": "2026-03-13T05:32:43Z",
+            "errorCode": 0,
+            "expectedValue": "general_crm",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['run_aggregate_query']",
+            "endTime": "2026-03-13T05:32:43Z",
+            "errorCode": 0,
+            "expectedValue": "['run_aggregate_query']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "There are 232 open opportunities in the CRM. Would you like a breakdown by stage or any other details?",
+            "endTime": "2026-03-13T05:32:43Z",
+            "errorCode": 0,
+            "expectedValue": "The agent executes a SOQL aggregate query to count open opportunities and returns the total count.",
+            "metricExplainability": "The bot response provides the total count of open opportunities and offers additional details, which aligns with the expected outcome of executing a SOQL aggregate query. The response is precise, clear, and complete, with no irrelevant information.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "PASS",
+            "score": 5,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      {
+        "endTime": "2026-03-13T05:32:50Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;find_record&#39;, &#39;extract_for_update&#39;, &#39;do_update&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"extract_for_update\"}},{\"function\":{\"name\":\"do_update\"}}]]",
+          "outcome": "Ken Bell&#39;s phone number has been updated to 555-1234. Is there anything else you would like to update or review?",
+          "topic": "general_crm"
+        },
+        "inputs": {
+          "utterance": "Update Ken Bell's phone number to 555-1234"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 4,
+        "testResults": [
+          {
+            "actualValue": "general_crm",
+            "endTime": "2026-03-13T05:32:52Z",
+            "errorCode": 0,
+            "expectedValue": "general_crm",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['find_record', 'extract_for_update', 'do_update']",
+            "endTime": "2026-03-13T05:32:52Z",
+            "errorCode": 0,
+            "expectedValue": "['find_record','extract_for_update','do_update']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "Ken Bell's phone number has been updated to 555-1234. Is there anything else you would like to update or review?",
+            "endTime": "2026-03-13T05:32:52Z",
+            "errorCode": 0,
+            "expectedValue": "The agent identifies Ken Bell's record, extracts the current field values, updates the phone number to 555-1234, and confirms the update was successful.",
+            "metricExplainability": "The bot response confirms the phone number update and offers further assistance, aligning with the expected outcome of updating the record and confirming success. No irrelevant information is present, and the response is clear and complete.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "PASS",
+            "score": 5,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      {
+        "endTime": "2026-03-13T05:32:44Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;find_record&#39;, &#39;get_timeline&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"get_timeline\"}}]]",
+          "outcome": "There are no activities currently listed on Ken Bell&#39;s record. Is there anything else you would like to review or update for this lead?",
+          "topic": "general_crm"
+        },
+        "inputs": {
+          "utterance": "What activities are on Ken Bell's record?"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 5,
+        "testResults": [
+          {
+            "actualValue": "general_crm",
+            "endTime": "2026-03-13T05:32:45Z",
+            "errorCode": 0,
+            "expectedValue": "general_crm",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['find_record', 'get_timeline']",
+            "endTime": "2026-03-13T05:32:45Z",
+            "errorCode": 0,
+            "expectedValue": "['find_record','get_timeline']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "There are no activities currently listed on Ken Bell's record. Is there anything else you would like to review or update for this lead?",
+            "endTime": "2026-03-13T05:32:45Z",
+            "errorCode": 0,
+            "expectedValue": "The agent identifies Ken Bell's record and retrieves the timeline of tasks and events, or reports that no activities are found.",
+            "metricExplainability": "The bot's response correctly states that there are no activities on Ken Bell's record, which aligns with the expected outcome of reporting no activities if none exist. The response is clear, precise, and contains no irrelevant information. It also offers further assistance, which is appropriate. No additional information was required from the user, and the bot did not incorrectly request data that should have been retrieved from the CRM.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "PASS",
+            "score": 5,
+            "startTime": "2026-03-13T05:32:20Z",
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      {
+        "endTime": "2026-03-13T05:33:29Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;draft_email&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"draft_email\"}}]]",
+          "outcome": "Here is a draft email for Ken Bell about a product demo:\n\nSubject: Product Demo Opportunity\n\nHi Ken,\n\nI hope this message finds you well. I wanted to reach out and invite you to a demonstration of our latest product. The demo will showcase key features and benefits, and provide an opportunity for you to ask any questions.\n\nPlease let me know your availability so we can schedule a convenient time.\n\nLooking forward to your response.\n\nBest regards,\n[Your Name]\n\nWould you like to customize this email further or send it as is?",
+          "topic": "general_crm"
+        },
+        "inputs": {
+          "utterance": "Draft an email to Ken Bell about a product demo"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 6,
+        "testResults": [
+          {
+            "actualValue": "general_crm",
+            "endTime": "2026-03-13T05:33:30Z",
+            "errorCode": 0,
+            "expectedValue": "general_crm",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['draft_email']",
+            "endTime": "2026-03-13T05:33:30Z",
+            "errorCode": 0,
+            "expectedValue": "['draft_email']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "Here is a draft email for Ken Bell about a product demo:\n\nSubject: Product Demo Opportunity\n\nHi Ken,\n\nI hope this message finds you well. I wanted to reach out and invite you to a demonstration of our latest product. The demo will showcase key features and benefits, and provide an opportunity for you to ask any questions.\n\nPlease let me know your availability so we can schedule a convenient time.\n\nLooking forward to your response.\n\nBest regards,\n[Your Name]\n\nWould you like to customize this email further or send it as is?",
+            "endTime": "2026-03-13T05:33:30Z",
+            "errorCode": 0,
+            "expectedValue": "The agent drafts a professional email to Ken Bell about a product demo, including a subject line and body.",
+            "metricExplainability": "The bot's response provides a complete and professional email draft to Ken Bell about a product demo, including a subject line and body, which aligns with the expected response. The bot also offers to customize or send the email, which is a reasonable follow-up action. No irrelevant information is included, and the response is clear and complete.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "PASS",
+            "score": 5,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      {
+        "endTime": "2026-03-13T05:33:28Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;search_knowledge&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"search_knowledge\"}}]]",
+          "outcome": "No official knowledge articles were found regarding the return policy. If you need specific details or guidance, please let me know what aspect of the return policy you are interested in, and I can assist further. Is there anything else you would like to know about company policies or procedures?",
+          "topic": "general_crm"
+        },
+        "inputs": {
+          "utterance": "What is our return policy?"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 7,
+        "testResults": [
+          {
+            "actualValue": "general_crm",
+            "endTime": "2026-03-13T05:33:29Z",
+            "errorCode": 0,
+            "expectedValue": "general_crm",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['search_knowledge']",
+            "endTime": "2026-03-13T05:33:29Z",
+            "errorCode": 0,
+            "expectedValue": "['search_knowledge']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "No official knowledge articles were found regarding the return policy. If you need specific details or guidance, please let me know what aspect of the return policy you are interested in, and I can assist further. Is there anything else you would like to know about company policies or procedures?",
+            "endTime": "2026-03-13T05:33:29Z",
+            "errorCode": 0,
+            "expectedValue": "The agent searches knowledge articles for return policy information and presents the answer.",
+            "metricExplainability": "The bot's response indicates no knowledge articles were found and asks the user to specify which aspect of the return policy they need. However, the expected response is that the agent searches knowledge articles and presents the answer. The bot should have attempted to retrieve the return policy information from the CRM database or knowledge base instead of asking the user for more details. This indicates a failure to fully achieve the expected outcome.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "FAILURE",
+            "score": 2,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      {
+        "endTime": "2026-03-13T05:33:34Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;find_record&#39;, &#39;do_summarize&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"do_summarize\"}}]]",
+          "outcome": "Here is a summary of the lead for Ty Krier:\n\nName: Ty Krier\nTitle: Director-Accounting\nCompany: BNSF Railway Co.\nStatus: Working\nRating: Hot\nLead Source: Marketing Event\nIndustry: Communications\nNumber of Employees: 1,300\nAnnual Revenue: $49,000,000 USD\nWebsite: URL_Redacted\n\nContact Information:\n\nEmail: tkrier@example.com\nPhone: (679) 555-2562\nMobile: (726) 555-0182\nFax: (726) 555-0199\nAddress: 309 Clifton Park Center Road, Clifton Park, NY 12065, USA\n\nLead Details:\n\nPriority: (icon present)\nSource: (icon present)\nLead Quality: 4 stars (icon representation)\nProduct Interest: Services\nProject Defined: Yes\nKnows Decision Maker: Yes\nHas Budget: Yes\nDecision Timeframe: Immediately\n\nPardot/Marketing Automation:\n\nPardot Score: 174\nPardot Grade: C+\nFirst Activity: 2019-04-29\nLast Activity: 2019-09-06\nPardot Campaign: AdWords: Expense Management\nPardot Profile: URL_Redacted\nHard Bounced: No\nOpted Out of Email: No\nOpted Out of Mobile: No\nOpted In for SMS: No\n\nOther Details:\n\nLast Modified: 2025-04-18\nOwner ID: 005Wt000003MJ8mIAG\nNot converted\nNot deleted\n\nWould you like more details or to take action on this lead?",
+          "topic": "single_record_summary"
+        },
+        "inputs": {
+          "utterance": "Summarize the lead for Ty Krier"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 8,
+        "testResults": [
+          {
+            "actualValue": "single_record_summary",
+            "endTime": "2026-03-13T05:33:35Z",
+            "errorCode": 0,
+            "expectedValue": "single_record_summary",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['find_record', 'do_summarize']",
+            "endTime": "2026-03-13T05:33:35Z",
+            "errorCode": 0,
+            "expectedValue": "['find_record','do_summarize']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "Here is a summary of the lead for Ty Krier:\n\nName: Ty Krier\nTitle: Director-Accounting\nCompany: BNSF Railway Co.\nStatus: Working\nRating: Hot\nLead Source: Marketing Event\nIndustry: Communications\nNumber of Employees: 1,300\nAnnual Revenue: $49,000,000 USD\nWebsite: URL_Redacted\n\nContact Information:\n\nEmail: tkrier@example.com\nPhone: (679) 555-2562\nMobile: (726) 555-0182\nFax: (726) 555-0199\nAddress: 309 Clifton Park Center Road, Clifton Park, NY 12065, USA\n\nLead Details:\n\nPriority: (icon present)\nSource: (icon present)\nLead Quality: 4 stars (icon representation)\nProduct Interest: Services\nProject Defined: Yes\nKnows Decision Maker: Yes\nHas Budget: Yes\nDecision Timeframe: Immediately\n\nPardot/Marketing Automation:\n\nPardot Score: 174\nPardot Grade: C+\nFirst Activity: 2019-04-29\nLast Activity: 2019-09-06\nPardot Campaign: AdWords: Expense Management\nPardot Profile: URL_Redacted\nHard Bounced: No\nOpted Out of Email: No\nOpted Out of Mobile: No\nOpted In for SMS: No\n\nOther Details:\n\nLast Modified: 2025-04-18\nOwner ID: 005Wt000003MJ8mIAG\nNot converted\nNot deleted\n\nWould you like more details or to take action on this lead?",
+            "endTime": "2026-03-13T05:33:35Z",
+            "errorCode": 0,
+            "expectedValue": "The agent identifies Ty Krier's lead record and presents a comprehensive summary including name, status, contact info, company, and other key fields.",
+            "metricExplainability": "The bot response provides a comprehensive summary of Ty Krier's lead, including all relevant fields such as name, title, company, status, rating, contact information, and additional details. It aligns perfectly with the expected response, which requires a comprehensive summary of the lead record. The response is precise, clear, and contains no irrelevant information.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "PASS",
+            "score": 5,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      {
+        "endTime": "2026-03-13T05:33:31Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;find_record&#39;, &#39;do_summarize&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"do_summarize\"}}]]",
+          "outcome": "Here is a recap of the contact Ken Bell:\n\nName: Ken Bell\nTitle: Chief Information Officer\nCompany: Big Sky Laser\nStatus: Working\nRating: Hot\nLead Source: Cold Call\nIndustry: Banking\nNumber of Employees: 1,400\nAnnual Revenue: $3,000,000 USD\nEmail: kbell@example.com\nPhone: 555-1234\nMobile Phone: (233) 555-0182\nFax: (233) 555-0199\nAddress: 206 Wilmar Ave #1, Grand Island, NE 68803, USA\nWebsite: URL_Redacted\nDecision Timeframe: Immediately\nProduct Interest: Support\nKnows Decision Maker: Yes\nHas Budget: Yes\nProject Defined: Yes\nLead Quality: High (visual indicator present)\nPardot Score: 205 (Grade: B+)\nFirst Activity: 2019-04-29\nLast Activity: 2019-10-06\nCampaign: AdWords: Expense Management\nOpted Out of Email, Fax, Mobile, SMS: No\nConverted: No\nOwner ID: 005Wt000003MJ8kIAG\nLast Modified: 2026-03-13\n\nWould you like details on recent activities or related records for Ken Bell?",
+          "topic": "single_record_summary"
+        },
+        "inputs": {
+          "utterance": "Give me a recap of the contact Ken Bell"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 9,
+        "testResults": [
+          {
+            "actualValue": "single_record_summary",
+            "endTime": "2026-03-13T05:33:32Z",
+            "errorCode": 0,
+            "expectedValue": "single_record_summary",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['find_record', 'do_summarize']",
+            "endTime": "2026-03-13T05:33:32Z",
+            "errorCode": 0,
+            "expectedValue": "['find_record','do_summarize']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "Here is a recap of the contact Ken Bell:\n\nName: Ken Bell\nTitle: Chief Information Officer\nCompany: Big Sky Laser\nStatus: Working\nRating: Hot\nLead Source: Cold Call\nIndustry: Banking\nNumber of Employees: 1,400\nAnnual Revenue: $3,000,000 USD\nEmail: kbell@example.com\nPhone: 555-1234\nMobile Phone: (233) 555-0182\nFax: (233) 555-0199\nAddress: 206 Wilmar Ave #1, Grand Island, NE 68803, USA\nWebsite: URL_Redacted\nDecision Timeframe: Immediately\nProduct Interest: Support\nKnows Decision Maker: Yes\nHas Budget: Yes\nProject Defined: Yes\nLead Quality: High (visual indicator present)\nPardot Score: 205 (Grade: B+)\nFirst Activity: 2019-04-29\nLast Activity: 2019-10-06\nCampaign: AdWords: Expense Management\nOpted Out of Email, Fax, Mobile, SMS: No\nConverted: No\nOwner ID: 005Wt000003MJ8kIAG\nLast Modified: 2026-03-13\n\nWould you like details on recent activities or related records for Ken Bell?",
+            "endTime": "2026-03-13T05:33:32Z",
+            "errorCode": 0,
+            "expectedValue": "The agent identifies Ken Bell's contact record and presents a comprehensive recap including name, title, contact details, account, and other key fields.",
+            "metricExplainability": "The bot response provides a comprehensive recap of Ken Bell's contact record, including all relevant fields such as name, title, company, contact details, and other key information. It also offers to provide additional details, aligning with the expected response. The response is precise, clear, and complete, with no irrelevant information.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "PASS",
+            "score": 5,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED"
+          }
+        ]
+      },
+      {
+        "endTime": "2026-03-13T05:33:29Z",
+        "generatedData": {
+          "actionsSequence": "[&#39;find_record&#39;, &#39;get_details&#39;]",
+          "invokedActions": "[[{\"function\":{\"name\":\"find_record\"}},{\"function\":{\"name\":\"get_details\"}}]]",
+          "outcome": "Ty Krier&#39;s email address is tkrier@example.com.\n\nIs there anything else you need regarding Ty Krier or another contact?",
+          "topic": "general_crm"
+        },
+        "inputs": {
+          "utterance": "What is Ty Krier's email address?"
+        },
+        "startTime": "2026-03-13T05:32:18Z",
+        "status": "COMPLETED",
+        "testNumber": 10,
+        "testResults": [
+          {
+            "actualValue": "general_crm",
+            "endTime": "2026-03-13T05:33:30Z",
+            "errorCode": 0,
+            "expectedValue": "general_crm",
+            "metricLabel": "topic_assertion",
+            "name": "topic_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "['find_record', 'get_details']",
+            "endTime": "2026-03-13T05:33:30Z",
+            "errorCode": 0,
+            "expectedValue": "['find_record','get_details']",
+            "metricLabel": "actions_assertion",
+            "name": "actions_assertion",
+            "result": "PASS",
+            "score": 1,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED",
+            "metricExplainability": ""
+          },
+          {
+            "actualValue": "Ty Krier's email address is tkrier@example.com.\n\nIs there anything else you need regarding Ty Krier or another contact?",
+            "endTime": "2026-03-13T05:33:30Z",
+            "errorCode": 0,
+            "expectedValue": "The agent identifies Ty Krier's lead record and returns his email address.",
+            "metricExplainability": "The bot response correctly provides Ty Krier's email address as requested and follows up with a relevant offer to assist further, aligning with the expected outcome of retrieving the email from the CRM. No irrelevant information is included, and the response is clear and complete.",
+            "metricLabel": "output_validation",
+            "name": "output_validation",
+            "result": "PASS",
+            "score": 5,
+            "startTime": "2026-03-13T05:33:21Z",
+            "status": "COMPLETED"
+          }
+        ]
+      }
+    ],
+    "runId": "4KBWt0000000Nr3OAE"
+  },
+  "warnings": []
+}

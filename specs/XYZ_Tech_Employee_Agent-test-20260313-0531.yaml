@@ -1,0 +1,71 @@
+name: "XYZ_Tech_Employee_Agent Golden Tests"
+subjectType: AGENT
+subjectName: XYZ_Tech_Employee_Agent
+
+testCases:
+  - utterance: "What is Ken Bell's phone number?"
+    expectedTopic: general_crm
+    expectedActions:
+      - find_record
+      - get_details
+    expectedOutcome: "The agent identifies Ken Bell's lead record and returns his phone number."
+
+  - utterance: "Find all open leads created in the last 30 days"
+    expectedTopic: general_crm
+    expectedActions:
+      - run_query
+    expectedOutcome: "The agent executes a SOQL query to find open leads created in the last 30 days and returns the results or reports that none were found."
+
+  - utterance: "How many open opportunities are there?"
+    expectedTopic: general_crm
+    expectedActions:
+      - run_aggregate_query
+    expectedOutcome: "The agent executes a SOQL aggregate query to count open opportunities and returns the total count."
+
+  - utterance: "Update Ken Bell's phone number to 555-1234"
+    expectedTopic: general_crm
+    expectedActions:
+      - find_record
+      - extract_for_update
+      - do_update
+    expectedOutcome: "The agent identifies Ken Bell's record, extracts the current field values, updates the phone number to 555-1234, and confirms the update was successful."
+
+  - utterance: "What activities are on Ken Bell's record?"
+    expectedTopic: general_crm
+    expectedActions:
+      - find_record
+      - get_timeline
+    expectedOutcome: "The agent identifies Ken Bell's record and retrieves the timeline of tasks and events, or reports that no activities are found."
+
+  - utterance: "Draft an email to Ken Bell about a product demo"
+    expectedTopic: general_crm
+    expectedActions:
+      - draft_email
+    expectedOutcome: "The agent drafts a professional email to Ken Bell about a product demo, including a subject line and body."
+
+  - utterance: "What is our return policy?"
+    expectedTopic: general_crm
+    expectedActions:
+      - search_knowledge
+    expectedOutcome: "The agent searches knowledge articles for return policy information and presents the answer."
+
+  - utterance: "Summarize the lead for Ty Krier"
+    expectedTopic: single_record_summary
+    expectedActions:
+      - find_record
+      - do_summarize
+    expectedOutcome: "The agent identifies Ty Krier's lead record and presents a comprehensive summary including name, status, contact info, company, and other key fields."
+
+  - utterance: "Give me a recap of the contact Ken Bell"
+    expectedTopic: single_record_summary
+    expectedActions:
+      - find_record
+      - do_summarize
+    expectedOutcome: "The agent identifies Ken Bell's contact record and presents a comprehensive recap including name, title, contact details, account, and other key fields."
+
+  - utterance: "What is Ty Krier's email address?"
+    expectedTopic: general_crm
+    expectedActions:
+      - find_record
+      - get_details
+    expectedOutcome: "The agent identifies Ty Krier's lead record and returns his email address."
