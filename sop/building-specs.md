@@ -11,7 +11,7 @@
 | **Business** | help internal employees search and update contacts, summarize lead status, search and update leads, draft emails for leads and so on |
 | **Target Org** | `my-org` (`storm-d3a7a31f2f733b.my.salesforce.com`, API v66.0) |
 | **Topics** | General CRM, Single Record Summary |
-| **Actions** | OOTB actions can only be exposed to the planner through appex:// targets
+| **Actions** | OOTB actions can only be exposed to the planner through apex:// targets
 
 ---
 
